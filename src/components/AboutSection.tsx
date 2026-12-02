@@ -79,6 +79,10 @@ export const AboutSection: React.FC = () => {
                 <span className="ag-tag__r">HQ</span>
                 <span className="ag-tag__n">Vellore, Tamil Nadu</span>
               </li>
+              <li className="ag-tag">
+                <span className="ag-tag__r">Registered</span>
+                <span className="ag-tag__n">MSME · Govt. of India</span>
+              </li>
             </ul>
 
             <p className="sensee__lead">

@@ -460,10 +460,41 @@ export const ProcessAndContact: React.FC = () => {
                   <span className="etoile" style={{ width: '0.5em', height: '0.5em' }} />
                 </span>
               </a>
-              <p style={{ color: 'var(--txt-2)', maxWidth: '34ch', fontSize: '0.95rem' }}>
+              <p style={{ color: 'var(--txt-2)', maxWidth: '34ch', fontSize: '0.95rem', marginBottom: '20px' }}>
                 Engineering Intelligence. Building What’s Next. AI, Software &amp; Digital
                 Experiences from Vellore, Tamil Nadu.
               </p>
+              <div
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '12px',
+                  padding: '8px 14px 8px 8px',
+                  borderRadius: '14px',
+                  background: '#ffffff',
+                  color: 'var(--encre)',
+                }}
+              >
+                <img
+                  src="./assets/images/msme-badge.jpg"
+                  alt="MSME Registered — Ministry of Micro, Small & Medium Enterprises, Government of India"
+                  width={54}
+                  height={40}
+                  style={{ borderRadius: '8px', objectFit: 'contain' }}
+                  loading="lazy"
+                />
+                <div style={{ lineHeight: 1.2 }}>
+                  <span
+                    className="label"
+                    style={{ display: 'block', fontSize: '0.625rem', color: 'var(--papaye-ink)' }}
+                  >
+                    Govt. of India
+                  </span>
+                  <span style={{ fontWeight: 800, fontSize: '0.8125rem' }}>
+                    MSME Registered
+                  </span>
+                </div>
+              </div>
             </div>
 
             <div>
