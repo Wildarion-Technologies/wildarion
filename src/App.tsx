@@ -8,6 +8,7 @@ import { AboutSection } from './components/AboutSection';
 import { ServicesSection } from './components/ServicesSection';
 import { WorkSection } from './components/WorkSection';
 import { TeamSection } from './components/TeamSection';
+import { CareersSection } from './components/CareersSection';
 import { ProcessAndContact } from './components/ProcessAndContact';
 import { ProjectModal } from './components/ProjectModal';
 
@@ -50,6 +51,7 @@ export const App: React.FC = () => {
         <ServicesSection onSelectProject={setSelectedProject} />
         <WorkSection onSelectProject={setSelectedProject} />
         <TeamSection />
+        <CareersSection />
         <ProcessAndContact />
       </main>
       <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />

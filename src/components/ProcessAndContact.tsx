@@ -150,14 +150,17 @@ export const ProcessAndContact: React.FC = () => {
                 <p className="label" style={{ color: 'var(--papaye)', marginBottom: '12px' }}>
                   Rooted in Vellore · Local Time {velloreTime} IST
                 </p>
-                <h3 style={{ fontSize: 'var(--t-h3)', fontWeight: 800, marginBottom: '12px' }}>
+                <h3 style={{ fontSize: 'var(--t-h3)', fontWeight: 800, marginBottom: '8px' }}>
                   {CONTACT_INFO.brand}
                 </h3>
-                <p style={{ color: 'var(--txt-2)', maxWidth: '48ch', marginBottom: '20px' }}>
-                  Located in Velapadi, Vellore — one of Tamil Nadu’s most vibrant educational and
-                  industrial hubs — combining local engineering talent with global delivery.
+                <p className="label" style={{ color: 'var(--vert)', marginBottom: '14px' }}>
+                  Owned by {CONTACT_INFO.parentCompany} · {CONTACT_INFO.udyamNumber}
                 </p>
-                <p className="label" style={{ color: 'var(--txt-3)' }}>
+                <p style={{ color: 'var(--txt-2)', maxWidth: '48ch', marginBottom: '20px' }}>
+                  Registered B2B Services &amp; Software Enterprise ({CONTACT_INFO.enterpriseCategory})
+                  combining local engineering talent in Vellore with global delivery.
+                </p>
+                <p className="label" style={{ color: 'var(--txt-3)', lineHeight: 1.6 }}>
                   {CONTACT_INFO.address}
                 </p>
               </div>
@@ -193,12 +196,17 @@ export const ProcessAndContact: React.FC = () => {
         </div>
       </section>
 
-      {/* 06 FAQ (Paper) */}
-      <section className="sec papier feuille-top" id="faq" aria-labelledby="t-faq">
+      {/* 07 FAQ (Paper) */}
+      <section
+        className="sec papier"
+        id="faq"
+        aria-labelledby="t-faq"
+        style={{ paddingTop: 0 }}
+      >
         <div className="wrap">
           <header className="head">
             <p className="head__k label">
-              <span className="head__n">06</span> FAQ
+              <span className="head__n">07</span> FAQ
             </p>
             <Reveal>
               <h2 className="head__t" id="t-faq">
@@ -251,12 +259,12 @@ export const ProcessAndContact: React.FC = () => {
         </div>
       </section>
 
-      {/* 07 CTA & WhatsApp Request Form (Dark) */}
+      {/* 08 CTA & WhatsApp Request Form (Dark) */}
       <section className="sec noir-top" id="contact" aria-labelledby="t-cta">
         <div className="wrap">
           <header className="head">
             <p className="head__k label">
-              <span className="head__n">07</span> Let’s Talk on WhatsApp
+              <span className="head__n">08</span> Let’s Talk on WhatsApp
             </p>
             <Reveal>
               <h2 className="head__t" id="t-cta">
@@ -483,15 +491,18 @@ export const ProcessAndContact: React.FC = () => {
                   style={{ borderRadius: '8px', objectFit: 'contain' }}
                   loading="lazy"
                 />
-                <div style={{ lineHeight: 1.2 }}>
+                  <div style={{ lineHeight: 1.25 }}>
                   <span
                     className="label"
                     style={{ display: 'block', fontSize: '0.625rem', color: 'var(--papaye-ink)' }}
                   >
-                    Govt. of India
+                    Owned by {CONTACT_INFO.parentCompany}
                   </span>
-                  <span style={{ fontWeight: 800, fontSize: '0.8125rem' }}>
-                    MSME Registered
+                  <span style={{ fontWeight: 800, fontSize: '0.8125rem', display: 'block' }}>
+                    MSME Registered · Govt. of India
+                  </span>
+                  <span style={{ fontSize: '0.7rem', color: 'rgba(18,18,18,0.68)', fontWeight: 600 }}>
+                    {CONTACT_INFO.udyamNumber}
                   </span>
                 </div>
               </div>
@@ -513,6 +524,9 @@ export const ProcessAndContact: React.FC = () => {
                 </li>
                 <li>
                   <a href="#equipe">Leadership &amp; Team</a>
+                </li>
+                <li>
+                  <a href="#careers">Careers &amp; Internships</a>
                 </li>
               </ul>
             </div>
@@ -573,7 +587,10 @@ export const ProcessAndContact: React.FC = () => {
           </div>
 
           <div className="pied__bottom">
-            <span>© {new Date().getFullYear()} Wildarion Technologies. All rights reserved.</span>
+            <span>
+              © {new Date().getFullYear()} Wildarion Technologies · Owned &amp; Operated by{' '}
+              <strong>{CONTACT_INFO.parentCompany}</strong> ({CONTACT_INFO.udyamNumber})
+            </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
               <span className="forme forme--sceau forme--lavande" />
               <span className="forme forme--fleur forme--papaye" />

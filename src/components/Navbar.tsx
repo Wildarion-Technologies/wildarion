@@ -113,6 +113,7 @@ export const Navbar: React.FC = () => {
               <a href="#realisations">Work</a>
               <a href="#agence">About</a>
               <a href="#equipe">Team</a>
+              <a href="#careers">Careers</a>
               <a href="#process">Process</a>
             </nav>
 
@@ -150,6 +151,7 @@ export const Navbar: React.FC = () => {
                 { label: 'Services', href: '#expertises' },
                 { label: 'Selected Work', href: '#realisations' },
                 { label: 'Leadership & Team', href: '#equipe' },
+                { label: 'Careers & Internships', href: '#careers' },
                 { label: 'Process & HQ', href: '#process' },
                 { label: 'Contact', href: '#contact' },
               ].map((item) => (

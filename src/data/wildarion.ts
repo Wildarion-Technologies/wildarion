@@ -546,9 +546,70 @@ export const FAQ_ITEMS = [
   },
 ];
 
+export interface CareerOpening {
+  id: string;
+  title: string;
+  type: 'Full-Time' | 'Internship';
+  location: string;
+  team: string;
+  stack: string[];
+  summary: string;
+  shapeClass: string;
+}
+
+export const CAREER_OPENINGS: CareerOpening[] = [
+  {
+    id: 'ai-cv-intern',
+    title: 'AI & Computer Vision Intern',
+    type: 'Internship',
+    location: 'Vellore / Hybrid',
+    team: 'AI & Vision Lab',
+    stack: ['Python', 'OpenCV', 'PyTorch', 'FastAPI'],
+    summary:
+      'Work alongside M Sarvesh Maran on real-time video analytics, model optimization, and applied AI workflows like CEPTRON and FONSI.',
+    shapeClass: 'forme--sceau forme--lavande',
+  },
+  {
+    id: 'fullstack-dev',
+    title: 'Full-Stack Web Developer',
+    type: 'Full-Time',
+    location: 'Vellore / Remote',
+    team: 'Engineering',
+    stack: ['React', 'TypeScript', 'Next.js', 'Node.js'],
+    summary:
+      'Architect fast, accessible B2B web platforms, admin consoles, and client digital experiences from prototype to production.',
+    shapeClass: 'forme--etoile-huit forme--citron',
+  },
+  {
+    id: 'mobile-dev',
+    title: 'Mobile App Developer (Android / iOS)',
+    type: 'Full-Time',
+    location: 'Vellore / Hybrid',
+    team: 'Mobile Systems',
+    stack: ['Kotlin', 'SwiftUI', 'REST APIs', 'Play Store'],
+    summary:
+      'Build and scale consumer & B2B mobile applications like PlatzZonr with 120 FPS responsiveness and rock-solid offline sync.',
+    shapeClass: 'forme--trefle forme--vert',
+  },
+  {
+    id: 'uiux-motion-intern',
+    title: 'UI/UX & Motion Design Intern',
+    type: 'Internship',
+    location: 'Vellore / Remote',
+    team: 'Creative Studio',
+    stack: ['Figma', 'Motion Design', 'Brand Systems', 'Prototyping'],
+    summary:
+      'Craft bold editorial interfaces, interactive prototypes, and digital brand identities across client launches and internal products.',
+    shapeClass: 'forme--fleur forme--papaye',
+  },
+];
+
 export const CONTACT_INFO = {
   brand: 'WILDARION TECHNOLOGIES',
-  address: 'VELAPADI, VELLORE, TAMIL NADU, INDIA',
+  parentCompany: 'QYNTEX TECHNOLOGIES',
+  udyamNumber: 'UDYAM-TN-30-0118079',
+  enterpriseCategory: 'Micro Enterprise · Services (B2B IT & Software)',
+  address: 'No. 18, Varriyar Street, Indra Nagar, Poonthotham, Velapadi, Vellore, Tamil Nadu — 632001',
   email: 'wildarion.team@gmail.com',
   whatsapp: WHATSAPP_DISPLAY,
   whatsappNumber: WHATSAPP_NUMBER,
