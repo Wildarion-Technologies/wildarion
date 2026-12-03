@@ -196,17 +196,16 @@ export const ProcessAndContact: React.FC = () => {
         </div>
       </section>
 
-      {/* 07 FAQ (Paper) */}
+      {/* 08 FAQ (Paper) */}
       <section
-        className="sec papier"
+        className="sec papier feuille-top"
         id="faq"
         aria-labelledby="t-faq"
-        style={{ paddingTop: 0 }}
       >
         <div className="wrap">
           <header className="head">
             <p className="head__k label">
-              <span className="head__n">07</span> FAQ
+              <span className="head__n">08</span> FAQ
             </p>
             <Reveal>
               <h2 className="head__t" id="t-faq">
@@ -259,12 +258,12 @@ export const ProcessAndContact: React.FC = () => {
         </div>
       </section>
 
-      {/* 08 CTA & WhatsApp Request Form (Dark) */}
+      {/* 09 CTA & WhatsApp Request Form (Dark) */}
       <section className="sec noir-top" id="contact" aria-labelledby="t-cta">
         <div className="wrap">
           <header className="head">
             <p className="head__k label">
-              <span className="head__n">08</span> Let’s Talk on WhatsApp
+              <span className="head__n">09</span> Let’s Talk on WhatsApp
             </p>
             <Reveal>
               <h2 className="head__t" id="t-cta">
@@ -527,6 +526,9 @@ export const ProcessAndContact: React.FC = () => {
                 </li>
                 <li>
                   <a href="#careers">Careers &amp; Internships</a>
+                </li>
+                <li>
+                  <a href="#verify">Verify Certificate</a>
                 </li>
               </ul>
             </div>
