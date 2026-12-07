@@ -7,9 +7,11 @@ interface WorkSectionProps {
 }
 
 export const WorkSection: React.FC<WorkSectionProps> = ({ onSelectProject }) => {
-  const showcaseProjects = PROJECTS.filter((p) => p.image);
+  const showcaseProjects = PROJECTS.filter((p) => p.image && !p.isPortfolio);
   const additionalAndLab = PROJECTS.filter(
-    (p) => p.id === 'mituverse-birthday' || p.id === 'platzzonr-play' || p.group === 'products' || p.id === 'ooda'
+    (p) =>
+      !p.isPortfolio &&
+      (p.id === 'mituverse-birthday' || p.id === 'platzzonr-play' || p.group === 'products' || p.id === 'ooda')
   );
 
   return (

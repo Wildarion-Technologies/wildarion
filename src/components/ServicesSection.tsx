@@ -14,6 +14,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectProjec
     brand: 'qyntex-water',
     web: 'maxspeed-lift',
     cloud: 'zonr',
+    portfolio: 'kaushal-portfolio',
   });
 
   return (

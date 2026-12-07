@@ -40,7 +40,14 @@ export const TeamSection: React.FC = () => {
                     data-verbe="Meet"
                   >
                     <span className="nouvelles__vis">
-                      <img src={m.image} alt={m.name} loading="lazy" />
+                      <img
+                        src={m.image}
+                        alt={m.name}
+                        loading="lazy"
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                        }}
+                      />
                     </span>
                     <span className="label tnum" style={{ color: 'var(--papaye-ink)' }}>
                       {String(idx + 1).padStart(2, '0')}
@@ -99,7 +106,13 @@ export const TeamSection: React.FC = () => {
               transition={{ duration: 0.4, ease: BITWIP_EASE }}
             >
               <div className="vignette">
-                <img src={member.image} alt={member.name} />
+                <img
+                  src={member.image}
+                  alt={member.name}
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
+                />
                 <span className="vignette__l">Vellore, India</span>
               </div>
 

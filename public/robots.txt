@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api
+Disallow: /.env
+
+Sitemap: https://sarveshmsm15.github.io/WILDARION/sitemap.xml

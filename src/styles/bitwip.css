@@ -1462,7 +1462,7 @@ ol {
   position: relative;
   background: var(--noir);
   color: #ffffff;
-  padding-block: clamp(64px, 8vw, 112px) 36px;
+  padding-block: clamp(64px, 8vw, 112px) 92px;
   border-top: 1px solid var(--line);
   overflow: hidden;
 }

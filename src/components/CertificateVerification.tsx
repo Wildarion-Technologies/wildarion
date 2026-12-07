@@ -1,28 +1,27 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import {
-  findCertificate,
-  INTERN_CERTIFICATES,
-  InternCertificate,
-} from '../data/certificates';
+import { findCertificateById, InternCertificate } from '../data/certificates';
 import { CONTACT_INFO, getWhatsAppUrl } from '../data/wildarion';
 import { BITWIP_EASE, MagneticButton, Reveal } from './MotionPrimitives';
 
 export const CertificateVerification: React.FC = () => {
-  const [query, setQuery] = useState('WA/INT/2026/0147');
-  const [result, setResult] = useState<InternCertificate | null>(INTERN_CERTIFICATES[0]);
+  const [query, setQuery] = useState('');
+  const [result, setResult] = useState<InternCertificate | null>(null);
   const [notFound, setNotFound] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [viewCertOpen, setViewCertOpen] = useState(false);
+  const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const certParam = params.get('cert') || params.get('id');
     if (certParam) {
       setQuery(certParam);
-      const found = findCertificate(certParam);
+      const found = findCertificateById(certParam);
       if (found) {
         setResult(found);
         setNotFound(false);
+        setImgError(false);
       } else {
         setResult(null);
         setNotFound(true);
@@ -34,14 +33,15 @@ export const CertificateVerification: React.FC = () => {
     }
   }, []);
 
-  const handleVerify = (e?: React.FormEvent, overrideQuery?: string) => {
-    if (e) e.preventDefault();
-    const q = (overrideQuery ?? query).trim();
+  const handleVerify = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = query.trim();
     if (!q) return;
-    const found = findCertificate(q);
+    const found = findCertificateById(q);
     if (found) {
       setResult(found);
       setNotFound(false);
+      setImgError(false);
     } else {
       setResult(null);
       setNotFound(true);
@@ -79,15 +79,15 @@ export const CertificateVerification: React.FC = () => {
                 <span className="etoile" aria-hidden="true" />
               </h2>
             </Reveal>
-            <p style={{ maxWidth: '42ch', color: 'var(--txt-2)' }}>
+            <p style={{ maxWidth: '44ch', color: 'var(--txt-2)' }}>
               Issued by <strong>Wildarion by {CONTACT_INFO.parentCompany}</strong> (
-              {CONTACT_INFO.udyamNumber}). Enter a Certificate ID, intern name, or scan the
-              certificate QR code.
+              {CONTACT_INFO.udyamNumber}). Enter your exact Certificate ID (e.g.{' '}
+              <strong>WLA-INT-2612-SR</strong>) or scan the QR code on your certificate.
             </p>
           </div>
         </header>
 
-        {/* Search + Quick IDs */}
+        {/* Exact-ID Search Bar (Private: no public list of other interns) */}
         <div
           style={{
             padding: 'clamp(20px, 3vw, 32px)',
@@ -104,60 +104,30 @@ export const CertificateVerification: React.FC = () => {
               flexWrap: 'wrap',
               gap: '12px',
               alignItems: 'center',
-              marginBottom: '16px',
             }}
           >
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Enter Certificate ID (e.g. WA/INT/2026/0147), Name, or Email"
-              aria-label="Certificate ID, Name, or Email"
+              placeholder="Enter exact Certificate ID (e.g. WLA-INT-2612-SR)"
+              aria-label="Certificate ID"
+              maxLength={32}
               style={{
-                flex: '1 1 280px',
+                flex: '1 1 260px',
                 padding: '14px 18px',
                 borderRadius: 'var(--pill)',
                 background: 'var(--ink-2)',
                 border: '1px solid var(--line-2)',
                 color: '#ffffff',
                 font: 'inherit',
+                textTransform: 'uppercase',
               }}
             />
             <MagneticButton type="submit" variant="papaye" size="sm" verbe="Verify">
               Verify Certificate
             </MagneticButton>
           </form>
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
-            <span className="label" style={{ color: 'var(--txt-3)', marginRight: '6px' }}>
-              Issued Records:
-            </span>
-            {INTERN_CERTIFICATES.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                onClick={() => {
-                  setQuery(c.id);
-                  handleVerify(undefined, c.id);
-                }}
-                style={{
-                  padding: '6px 14px',
-                  borderRadius: 'var(--pill)',
-                  border:
-                    result?.id === c.id
-                      ? '1px solid var(--papaye)'
-                      : '1px solid var(--line)',
-                  background:
-                    result?.id === c.id ? 'rgba(252, 98, 42, 0.14)' : 'transparent',
-                  color: result?.id === c.id ? 'var(--papaye)' : 'var(--txt-2)',
-                  fontSize: '0.75rem',
-                  fontWeight: 700,
-                }}
-              >
-                {c.id} · {c.name}
-              </button>
-            ))}
-          </div>
         </div>
 
         {/* Result Card */}
@@ -180,8 +150,8 @@ export const CertificateVerification: React.FC = () => {
                 No Matching Credential Found
               </p>
               <p style={{ color: 'var(--txt-2)', marginBottom: '18px' }}>
-                We could not find a certificate matching “{query}”. Please check the Certificate ID
-                (e.g. <strong>WA/INT/2026/0147</strong>) or contact our team on WhatsApp.
+                For privacy and security, credentials are only displayed when an exact valid
+                Certificate ID is entered (format: <strong>WLA-INT-XXXX-XX</strong>).
               </p>
               <a
                 href={getWhatsAppUrl(
@@ -275,10 +245,10 @@ export const CertificateVerification: React.FC = () => {
               >
                 {[
                   { label: 'Internship Domain', value: result.domain },
-                  { label: 'Project Title', value: result.projectTitle },
+                  { label: 'Project Focus', value: result.projectTitle },
                   { label: 'Starting Date', value: result.startDate },
                   { label: 'Ending Date', value: result.endDate },
-                  { label: 'Total Duration', value: result.duration },
+                  { label: 'Total Duration', value: `${result.duration} · ${result.mode}` },
                   { label: 'Authorised Signatory', value: result.signatory },
                 ].map((item) => (
                   <div
@@ -306,7 +276,7 @@ export const CertificateVerification: React.FC = () => {
                 ))}
               </div>
 
-              {/* What They Built During the Internship */}
+              {/* Work Completed During Internship */}
               <div
                 style={{
                   padding: '22px 24px',
@@ -315,10 +285,7 @@ export const CertificateVerification: React.FC = () => {
                   border: '1px solid rgba(18,18,18,0.08)',
                 }}
               >
-                <p
-                  className="label"
-                  style={{ color: 'var(--papaye-ink)', marginBottom: '12px' }}
-                >
+                <p className="label" style={{ color: 'var(--papaye-ink)', marginBottom: '12px' }}>
                   Work Completed During Internship
                 </p>
                 <ul style={{ display: 'grid', gap: '10px', marginBottom: '18px' }}>
@@ -357,7 +324,7 @@ export const CertificateVerification: React.FC = () => {
                 </div>
               </div>
 
-              {/* QR Link Copy + Issuer Footer */}
+              {/* Action Buttons: View Certificate + Copy QR Verification Link */}
               <div
                 style={{
                   display: 'flex',
@@ -372,18 +339,122 @@ export const CertificateVerification: React.FC = () => {
                   {CONTACT_INFO.udyamNumber}
                 </p>
 
-                <button
-                  type="button"
-                  onClick={() => handleCopyQrLink(result.id)}
-                  className="btn btn--papaye btn--sm"
-                >
-                  <span>{copied ? '✓ QR Link Copied' : 'Copy QR Verification Link'}</span>
-                </button>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setImgError(false);
+                      setViewCertOpen(true);
+                    }}
+                    className="btn btn--papaye btn--sm"
+                  >
+                    <span>View Certificate</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleCopyQrLink(result.id)}
+                    className="btn btn--ligne btn--sm"
+                    style={{ color: 'var(--encre)', borderColor: 'rgba(18,18,18,0.28)' }}
+                  >
+                    <span>{copied ? '✓ QR Link Copied' : 'Copy QR Link'}</span>
+                  </button>
+                </div>
               </div>
             </motion.article>
           )}
         </AnimatePresence>
       </div>
+
+      {/* View Certificate Lightbox Modal */}
+      <AnimatePresence>
+        {viewCertOpen && result && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setViewCertOpen(false)}
+            style={{
+              position: 'fixed',
+              inset: 0,
+              zIndex: 260,
+              background: 'rgba(18, 20, 20, 0.88)',
+              backdropFilter: 'blur(12px)',
+              display: 'grid',
+              placeItems: 'center',
+              padding: 'var(--m)',
+            }}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.3, ease: BITWIP_EASE }}
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                width: 'min(880px, 100%)',
+                borderRadius: 'var(--r)',
+                background: 'var(--ink)',
+                border: '1px solid var(--line-2)',
+                padding: 'clamp(16px, 3vw, 28px)',
+                color: '#ffffff',
+                display: 'grid',
+                gap: '16px',
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span className="label" style={{ color: 'var(--papaye)' }}>
+                  Official Certificate · {result.id} ({result.name})
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setViewCertOpen(false)}
+                  aria-label="Close certificate view"
+                  style={{
+                    width: '36px',
+                    height: '36px',
+                    borderRadius: '50%',
+                    border: '1px solid var(--line-2)',
+                    display: 'grid',
+                    placeItems: 'center',
+                  }}
+                >
+                  ✕
+                </button>
+              </div>
+
+              {imgError ? (
+                <div
+                  style={{
+                    padding: '40px 24px',
+                    borderRadius: '14px',
+                    background: 'var(--ink-2)',
+                    textAlign: 'center',
+                    display: 'grid',
+                    gap: '10px',
+                  }}
+                >
+                  <p className="label" style={{ color: 'var(--papaye)' }}>
+                    Digital Record Verified ({result.id})
+                  </p>
+                  <p style={{ color: 'var(--txt-2)', fontSize: '0.95rem' }}>
+                    The certificate scan for <strong>{result.name}</strong> has not been uploaded
+                    to <code>public/assets/certificates/{result.id}.jpg</code> yet.
+                  </p>
+                </div>
+              ) : (
+                <div style={{ borderRadius: '12px', overflow: 'hidden', background: '#ffffff' }}>
+                  <img
+                    src={result.certificateImage}
+                    alt={`Internship Certificate — ${result.name} (${result.id})`}
+                    onError={() => setImgError(true)}
+                    style={{ width: '100%', height: 'auto', maxHeight: '72vh', objectFit: 'contain' }}
+                  />
+                </div>
+              )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

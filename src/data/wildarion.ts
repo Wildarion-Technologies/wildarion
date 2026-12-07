@@ -9,7 +9,8 @@ export interface WildarionProject {
   url?: string;
   playStoreUrl?: string;
   location: string;
-  discipline: 'ai' | 'brand' | 'web' | 'cloud';
+  discipline: 'ai' | 'brand' | 'web' | 'cloud' | 'portfolio';
+  isPortfolio?: boolean;
 }
 
 export interface WildarionTeamMember {
@@ -23,7 +24,7 @@ export interface WildarionTeamMember {
 }
 
 export interface DisciplinePillar {
-  id: 'ai' | 'brand' | 'web' | 'cloud';
+  id: 'ai' | 'brand' | 'web' | 'cloud' | 'portfolio';
   title: string;
   colorVar: string;
   shapeClass: string;
@@ -177,7 +178,8 @@ export const PROJECTS: WildarionProject[] = [
     image: './assets/images/projects/kaushal/kaushal-portfolio.jpg',
     url: 'https://kaushalboii.github.io/Kaushals-Portfolio/',
     location: 'Portfolio · Mobile & Web',
-    discipline: 'brand',
+    discipline: 'portfolio',
+    isPortfolio: true,
   },
   {
     id: 'kaushal-portfolio-mini',
@@ -190,7 +192,8 @@ export const PROJECTS: WildarionProject[] = [
     image: './assets/images/projects/kaushal/kaushal-portfolio-mini.jpg',
     url: 'https://kaushalboii.github.io/Kaushals-Portfolio-Mini/',
     location: 'Bento UI · Systems',
-    discipline: 'brand',
+    discipline: 'portfolio',
+    isPortfolio: true,
   },
   {
     id: 'codeshift',
@@ -282,7 +285,8 @@ export const PROJECTS: WildarionProject[] = [
     image: './assets/images/projects/sarvesh-portfolio/website.webp',
     url: 'https://sarveshmaran.netlify.app/',
     location: 'Vellore · AI & Vision',
-    discipline: 'ai',
+    discipline: 'portfolio',
+    isPortfolio: true,
   },
   {
     id: 'sivakumar-portfolio',
@@ -295,7 +299,8 @@ export const PROJECTS: WildarionProject[] = [
     image: './assets/images/projects/sivakumar-portfolio/website.webp',
     url: 'https://sivakumarporfolio.netlify.app/',
     location: 'Vellore · Systems',
-    discipline: 'cloud',
+    discipline: 'portfolio',
+    isPortfolio: true,
   },
   {
     id: 'vellore-connect',
@@ -345,7 +350,8 @@ export const PROJECTS: WildarionProject[] = [
     image: './assets/images/projects/showcase/sanjayram-portfolio.jpg',
     url: 'https://sanjayram-portfolio.vercel.app/',
     location: 'Tamil Nadu · Web Engineering',
-    discipline: 'brand',
+    discipline: 'portfolio',
+    isPortfolio: true,
   },
   {
     id: 'mediscan',
@@ -398,7 +404,7 @@ export const DISCIPLINES: DisciplinePillar[] = [
     ],
     ctaLabel: 'Engineer your AI roadmap',
     verb: 'Explore AI',
-    projectIds: ['ceptron', 'fonsi', 'sarvesh-portfolio'],
+    projectIds: ['ceptron', 'fonsi', 'india-news-radar'],
   },
   {
     id: 'brand',
@@ -415,7 +421,7 @@ export const DISCIPLINES: DisciplinePillar[] = [
     ],
     ctaLabel: 'Elevate your brand presence',
     verb: 'View Brand',
-    projectIds: ['qyntex-water', 'wildarion-advertisements', 'maxspeed-lift'],
+    projectIds: ['qyntex-water', 'wildarion-advertisements', 'color-combinations', 'nothing-to-listen-to'],
   },
   {
     id: 'web',
@@ -427,12 +433,12 @@ export const DISCIPLINES: DisciplinePillar[] = [
     deliverables: [
       'Website Design & Development',
       'Web Application Development',
-      'Android & Mobile Apps (PlatzZonr)',
+      'Android & iOS Apps (PlatzZonr, FamSafe)',
       'E-commerce Solutions',
     ],
     ctaLabel: 'Launch your digital product',
     verb: 'Go Digital',
-    projectIds: ['maxspeed-lift', 'fuelrush', 'ridedrag'],
+    projectIds: ['maxspeed-lift', 'famsafe', 'voluntess', 'fuelrush', 'ridedrag'],
   },
   {
     id: 'cloud',
@@ -445,11 +451,35 @@ export const DISCIPLINES: DisciplinePillar[] = [
       'Cloud & Backend Engineering',
       'Database Design & APIs',
       'Admin Consoles (ZONR)',
-      'Performance & Launch Optimization',
+      'Developer & macOS Tooling',
     ],
     ctaLabel: 'Scale your architecture',
     verb: 'Scale Systems',
-    projectIds: ['zonr', 'sivakumar-portfolio', 'ceptron'],
+    projectIds: ['zonr', 'codeshift', 'clean-your-mac-keyboard'],
+  },
+  {
+    id: 'portfolio',
+    title: 'Portfolios Developed by Wildarion',
+    colorVar: 'var(--saumon)',
+    shapeClass: 'forme--fleur forme--papaye',
+    summary:
+      'Bespoke personal & executive portfolio websites engineered with tactile interactions, 3D motion, and editorial typography. Switch thumbnails to preview and open any portfolio.',
+    deliverables: [
+      'Kaushal’s Portfolio',
+      'Kaushal’s Portfolio Mini',
+      'Sarvesh Maran — AI Architect',
+      'Sivakumar.V. — Software Dev',
+      'Sanjayram CK — Portfolio',
+    ],
+    ctaLabel: 'Commission your portfolio',
+    verb: 'View Portfolios',
+    projectIds: [
+      'kaushal-portfolio',
+      'kaushal-portfolio-mini',
+      'sarvesh-portfolio',
+      'sivakumar-portfolio',
+      'sanjayram-portfolio',
+    ],
   },
 ];
 
@@ -457,10 +487,10 @@ export const TEAM_MEMBERS: WildarionTeamMember[] = [
   {
     id: 'founder',
     name: 'M Kaushal Maran',
-    role: 'Founder · Manager & Tech Lead',
+    role: 'Founder & HR',
     image: './assets/images/team/member-03.jpg',
-    bio: 'Coordinates engineering sprints, technical execution, and delivery quality across web, mobile, and automation engagements.',
-    focus: 'Founder · Tech Lead · Delivery',
+    bio: 'Leads Wildarion Technologies’ company vision, human resources, talent onboarding, and engineering delivery standards across all teams.',
+    focus: 'Founder · HR & Leadership',
   },
   {
     id: 'cofounder-sarvesh',
@@ -477,6 +507,14 @@ export const TEAM_MEMBERS: WildarionTeamMember[] = [
     image: './assets/images/sivakumar-portrait.jpg',
     bio: 'Oversees software architecture, backend engineering, cloud systems, and scalable deployment pipelines across client deliveries and internal products.',
     focus: 'Co-Founder · Cloud & Systems',
+  },
+  {
+    id: 'vishal-rao',
+    name: 'Vishal Rao M',
+    role: 'Senior iOS Developer',
+    image: './assets/images/team/member-09.jpg',
+    bio: 'Architects high-performance native iOS applications using Swift, SwiftUI, and CoreData — delivering fluid 120 FPS Apple ecosystem experiences.',
+    focus: 'Senior iOS · Swift & SwiftUI',
   },
   {
     id: 'member-04',

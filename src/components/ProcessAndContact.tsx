@@ -490,7 +490,7 @@ export const ProcessAndContact: React.FC = () => {
                   style={{ borderRadius: '8px', objectFit: 'contain' }}
                   loading="lazy"
                 />
-                  <div style={{ lineHeight: 1.25 }}>
+                <div style={{ lineHeight: 1.25 }}>
                   <span
                     className="label"
                     style={{ display: 'block', fontSize: '0.625rem', color: 'var(--papaye-ink)' }}
