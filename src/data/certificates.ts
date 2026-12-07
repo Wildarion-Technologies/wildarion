@@ -22,7 +22,7 @@ export const INTERN_CERTIFICATES: InternCertificate[] = [
     id: 'WLA-INT-2612-SR',
     legacyQrCode: 'WLA2612SR',
     name: 'SIVAKUMAR V',
-    email: 'wildarion.team@gmail.com',
+    email: 'sivakumarv842@gmail.com',
     domain: 'Software Development',
     projectTitle: 'Backend Systems & Cloud Architecture',
     college: 'Panimalar Engineering College',

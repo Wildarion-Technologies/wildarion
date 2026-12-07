@@ -109,7 +109,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({ onSelectProject }) => 
               </span>
             </div>
             <div>
-              <p className="qr-chiffre__n">24+</p>
+              <p className="qr-chiffre__n">27+</p>
               <p style={{ fontSize: 'var(--t-lead)', fontWeight: 700, marginTop: '8px' }}>
                 live websites, AI platforms &amp; apps
               </p>

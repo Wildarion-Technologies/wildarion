@@ -114,9 +114,23 @@ export const AboutSection: React.FC = () => {
                     <span className="sc__plus" aria-hidden="true">
                       +
                     </span>
-                    <CountUp target={24} />
+                    <CountUp target={27} />
                   </span>
                   <span className="sc__l label">Projects &amp; apps shipped</span>
+                </dd>
+              </div>
+              <div className="sc">
+                <dt className="sr-only">Portfolio websites</dt>
+                <dd>
+                  <a href="#expertises" style={{ display: 'block' }} data-verbe="View Portfolios">
+                    <span className="sc__n">
+                      <span className="sc__plus" aria-hidden="true">
+                        +
+                      </span>
+                      <CountUp target={5} />
+                    </span>
+                    <span className="sc__l label">Portfolio websites</span>
+                  </a>
                 </dd>
               </div>
               <div className="sc">
@@ -132,7 +146,7 @@ export const AboutSection: React.FC = () => {
                 <dt className="sr-only">Team members</dt>
                 <dd>
                   <span className="sc__n">
-                    <CountUp target={8} />
+                    <CountUp target={9} />
                   </span>
                   <span className="sc__l label">Builders &amp; creatives</span>
                 </dd>
