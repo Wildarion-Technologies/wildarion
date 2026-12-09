@@ -1,0 +1,5 @@
+[[redirects]]
+  from = "/*"
+  to = "https://wildarion-technologies.github.io/wildarion/"
+  status = 302
+  force = false

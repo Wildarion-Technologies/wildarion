@@ -10,7 +10,7 @@
 
 <br />
 
-[Live Website](https://wildarion-technologies.github.io/wildarion/) · [GitHub Organization](https://github.com/Wildarion-Technologies) · [Email](mailto:wildarion.team@gmail.com)
+[Live Website](https://wildarion.netlify.app/) · [GitHub Pages Mirror](https://wildarion-technologies.github.io/wildarion/) · [GitHub Organization](https://github.com/Wildarion-Technologies) · [Email](mailto:wildarion.team@gmail.com)
 
 </div>
 
