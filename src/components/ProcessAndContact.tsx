@@ -583,6 +583,24 @@ export const ProcessAndContact: React.FC = () => {
                 <li>
                   <a href={`mailto:${CONTACT_INFO.email}`}>{CONTACT_INFO.email}</a>
                 </li>
+                <li>
+                  <a
+                    href="https://github.com/Wildarion-Technologies"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub · Wildarion-Technologies
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://wildarion-technologies.github.io/visting-card/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Digital Contact Card
+                  </a>
+                </li>
                 <li>Velapadi, Vellore, TN</li>
               </ul>
             </div>

@@ -4,4 +4,5 @@ Disallow: /admin
 Disallow: /api
 Disallow: /.env
 
-Sitemap: https://sarveshmsm15.github.io/WILDARION/sitemap.xml
+Sitemap: https://wildarion.netlify.app/sitemap.xml
+Sitemap: https://wildarion-technologies.github.io/wildarion/sitemap.xml
