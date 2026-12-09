@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/assets/images/logo.png" alt="Wildarion Technologies" width="96" />
+<img src="public/assets/images/logo.png" alt="Wildarion Technologies" width="84" />
 
 # Wildarion Technologies
 
@@ -12,24 +12,42 @@
 
 [Live Website](https://wildarion-technologies.github.io/wildarion/) · [GitHub Organization](https://github.com/Wildarion-Technologies) · [Email](mailto:wildarion.team@gmail.com)
 
-<br />
+</div>
 
-<table>
+---
+
+## Website Preview
+
+<p align="center">
+  <img src="docs/website-hero.png" alt="Wildarion Technologies — Hero" />
+</p>
+
+<table align="center">
   <tr>
-    <td align="center" valign="middle">
-      <img src="public/assets/images/msme-badge.jpg" alt="MSME Registered — Govt. of India (UDYAM-TN-30-0118079)" width="110" />
+    <td width="50%" align="center" valign="top">
+      <img src="docs/website-about.png" alt="About Wildarion" />
       <br />
-      <sub><strong>MSME Registered · Govt. of India</strong><br />UDYAM-TN-30-0118079 · Qyntex Technologies</sub>
+      <sub><strong>About Wildarion</strong></sub>
     </td>
-    <td align="center" valign="middle">
-      <img src="public/assets/images/location-qr.png" alt="Wildarion Technologies — Vellore HQ Location QR" width="110" />
+    <td width="50%" align="center" valign="top">
+      <img src="docs/website-services.png" alt="Services" />
       <br />
-      <sub><strong>Vellore HQ</strong><br />Scan for location</sub>
+      <sub><strong>Services</strong></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/website-contact.png" alt="Contact &amp; Project Inquiry" />
+      <br />
+      <sub><strong>Contact</strong></sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/website-footer.png" alt="Footer &amp; MSME Registration" />
+      <br />
+      <sub><strong>Footer &amp; Company Info</strong></sub>
     </td>
   </tr>
 </table>
-
-</div>
 
 ---
 
