@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/assets/images/logo.png" alt="Wildarion Technologies" width="84" />
+<img src="public/assets/images/logo.png" alt="Wildarion Technologies" width="96" />
 
 # Wildarion Technologies
 
@@ -30,9 +30,9 @@
       <sub><strong>About Wildarion</strong></sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="docs/website-services.png" alt="Services" />
+      <img src="docs/website-process.png" alt="Process &amp; Vellore HQ" />
       <br />
-      <sub><strong>Services</strong></sub>
+      <sub><strong>Process &amp; Vellore HQ</strong></sub>
     </td>
   </tr>
   <tr>
@@ -42,7 +42,7 @@
       <sub><strong>Contact</strong></sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="docs/website-footer.png" alt="Footer &amp; MSME Registration" />
+      <img src="docs/website-footer.png" alt="Footer &amp; Company Info" />
       <br />
       <sub><strong>Footer &amp; Company Info</strong></sub>
     </td>
