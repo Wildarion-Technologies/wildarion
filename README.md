@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/assets/images/logo.png" alt="Wildarion Technologies Logo" width="88" />
+<img src="public/assets/images/logo.png" alt="Wildarion Technologies" width="96" />
 
 # Wildarion Technologies
 
@@ -10,57 +10,26 @@
 
 <br />
 
-[GitHub Pages](https://wildarion-technologies.github.io/wildarion/) · [Organization](https://github.com/Wildarion-Technologies) · [Email](mailto:wildarion.team@gmail.com)
+[Live Website](https://wildarion-technologies.github.io/wildarion/) · [GitHub Organization](https://github.com/Wildarion-Technologies) · [Email](mailto:wildarion.team@gmail.com)
 
-</div>
+<br />
 
----
-
-## Products & Showcase
-
-<table align="center">
+<table>
   <tr>
-    <td width="50%" align="center" valign="top">
-      <img src="public/assets/images/projects/ceptronteam.png" alt="CEPTRON — AI Surveillance &amp; Attendance" />
+    <td align="center" valign="middle">
+      <img src="public/assets/images/msme-badge.jpg" alt="MSME Registered — Govt. of India (UDYAM-TN-30-0118079)" width="110" />
       <br />
-      <strong>CEPTRON</strong>
-      <br />
-      <sub>AI Surveillance &amp; Live Attendance · <a href="https://ceptronteam.netlify.app/">Live</a></sub>
+      <sub><strong>MSME Registered · Govt. of India</strong><br />UDYAM-TN-30-0118079 · Qyntex Technologies</sub>
     </td>
-    <td width="50%" align="center" valign="top">
-      <img src="public/assets/images/projects/fonsi-os.png" alt="FONSI — Proactive Life Operating System" />
+    <td align="center" valign="middle">
+      <img src="public/assets/images/location-qr.png" alt="Wildarion Technologies — Vellore HQ Location QR" width="110" />
       <br />
-      <strong>FONSI</strong>
-      <br />
-      <sub>Proactive Life OS · 12+ Languages · <a href="https://fonsiteam.netlify.app/">Live</a></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <img src="public/assets/images/projects/zonr-app.png" alt="ZONR · PlatzZonr — Smart Parking &amp; EV App" />
-      <br />
-      <strong>ZONR · PlatzZonr</strong>
-      <br />
-      <sub>Smart Parking &amp; EV App · <a href="https://zonr-admin.netlify.app/app/">Web</a> · <a href="https://play.google.com/store/apps/details?id=com.parkspace.parkspace">Google Play</a></sub>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <img src="public/assets/images/projects/maxspeed-lift.png" alt="MaxSpeed Lift — Architectural Elevator Solutions" />
-      <br />
-      <strong>MaxSpeed Lift</strong>
-      <br />
-      <sub>Architectural Elevator Solutions · <a href="https://maxspeed-lift.netlify.app/">Live</a></sub>
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center" valign="top">
-      <img src="public/assets/images/projects/qyntex-waters-hero.png" alt="QYNTEX Waters — Premium Customized Water" width="420" />
-      <br />
-      <strong>QYNTEX Waters</strong>
-      <br />
-      <sub>Premium Customized Bottled Water · <a href="https://qyntexwater.netlify.app/">Live</a></sub>
+      <sub><strong>Vellore HQ</strong><br />Scan for location</sub>
     </td>
   </tr>
 </table>
+
+</div>
 
 ---
 
