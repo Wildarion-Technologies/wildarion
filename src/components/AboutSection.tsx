@@ -1,180 +1,137 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { PROJECTS, TEAM_MEMBERS } from '../data/wildarion';
-import { ArrowRightIcon, Reveal } from './MotionPrimitives';
+import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { CONTACT_INFO, getWhatsAppUrl } from '../data/wildarion';
+import { scrollToTarget } from '../utils/scroll';
 
-const CountUp: React.FC<{ target: number; suffix?: string }> = ({ target, suffix = '' }) => {
-  const [val, setVal] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    let started = false;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting && !started) {
-          started = true;
-          const start = performance.now();
-          const dur = 1100;
-          const step = (now: number) => {
-            const p = Math.min(1, (now - start) / dur);
-            const eased = 1 - Math.pow(1 - p, 3);
-            setVal(Math.round(target * eased));
-            if (p < 1) requestAnimationFrame(step);
-          };
-          requestAnimationFrame(step);
-        }
-      },
-      { threshold: 0.3 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [target]);
-
-  return (
-    <span ref={ref}>
-      {val}
-      {suffix}
-    </span>
-  );
-};
-
-const MARQUEE_IMAGES = [
-  ...PROJECTS.filter((p) => p.image).map((p) => ({ src: p.image!, alt: p.name })),
-  ...TEAM_MEMBERS.slice(0, 4).map((m) => ({ src: m.image, alt: m.name })),
+const STATS = [
+  { count: 27, label: 'Shipped Projects & Apps' },
+  { count: 9, label: 'Engineers & Designers' },
+  { count: 7, label: 'AI & R&D Initiatives' },
 ];
 
 export const AboutSection: React.FC = () => {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>('.stat__num').forEach((el) => {
+        const target = Number(el.dataset.count || 0);
+        const obj = { val: 0 };
+        gsap.to(obj, {
+          val: target,
+          duration: 1.4,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+          onUpdate: () => {
+            el.textContent = String(Math.round(obj.val));
+          },
+        });
+      });
+
+      gsap.from('.about__lead', {
+        y: 44,
+        opacity: 0,
+        duration: 0.95,
+        ease: 'expo.out',
+        scrollTrigger: { trigger: '.about__lead', start: 'top 86%', once: true },
+      });
+
+      gsap.from('.about__grid > *', {
+        y: 36,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.1,
+        ease: 'expo.out',
+        scrollTrigger: { trigger: '.about__grid', start: 'top 85%', once: true },
+      });
+    }, root);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="sec papier feuille-top" id="agence" aria-labelledby="t-agence">
-      <div className="wrap">
-        <header className="head">
-          <p className="head__k label">
-            <span className="head__n">01</span> About Wildarion
+    <div ref={rootRef}>
+      <section className="stats" aria-label="Wildarion key metrics">
+        {STATS.map((item) => (
+          <div className="stat" key={item.label}>
+            <span className="stat__num" data-count={item.count}>
+              0
+            </span>
+            <span className="stat__plus">+</span>
+            <p>{item.label}</p>
+          </div>
+        ))}
+      </section>
+
+      <section className="about" id="about">
+        <p className="label">
+          <i className="fa-solid fa-building" aria-hidden="true" /> 01 · About Wildarion
+        </p>
+
+        <p className="about__lead">
+          We are Wildarion — an engineering studio by {CONTACT_INFO.parentCompany} building{' '}
+          <em>AI systems, mobile apps &amp; platforms</em> that ship.
+        </p>
+
+        <div className="about__grid">
+          <p>
+            Grounded in practical engineering and creative craft, we turn ambitious ideas into
+            high-reliability digital products — from 250-camera GPU computer vision (CEPTRON) and
+            proactive offline-ready operating systems (FONSI) to published Google Play apps
+            (PlatzZonr) and bespoke 3D brand experiences.
           </p>
-          <Reveal>
-            <h2 className="head__t" id="t-agence">
-              Born in Vellore, <span className="baila">built</span> for the world
-              <span className="etoile" aria-hidden="true" />
-            </h2>
-          </Reveal>
-        </header>
+          <p>
+            Headquartered in Velapadi, Vellore, Tamil Nadu, India and registered as a Government of
+            India MSME Micro Enterprise ({CONTACT_INFO.udyamNumber}), our 9-member leadership and
+            engineering crew collaborates seamlessly with startups and enterprises worldwide.
+          </p>
 
-        <div className="sensee">
-          <Reveal>
-            <ul className="ag-tags" aria-label="Core principles">
-              <li className="ag-tag">
-                <span className="ag-tag__r">01</span>
-                <span className="ag-tag__n">Strategy First</span>
-              </li>
-              <li className="ag-tag">
-                <span className="ag-tag__r">02</span>
-                <span className="ag-tag__n">Design Precision</span>
-              </li>
-              <li className="ag-tag">
-                <span className="ag-tag__r">03</span>
-                <span className="ag-tag__n">Reliable Engineering</span>
-              </li>
-              <li className="ag-tag">
-                <span className="ag-tag__r">HQ</span>
-                <span className="ag-tag__n">Vellore, Tamil Nadu</span>
-              </li>
-              <li className="ag-tag">
-                <span className="ag-tag__r">Owned by</span>
-                <span className="ag-tag__n">QYNTEX TECHNOLOGIES</span>
-              </li>
-              <li className="ag-tag">
-                <span className="ag-tag__r">MSME · Udyam</span>
-                <span className="ag-tag__n">UDYAM-TN-30-0118079</span>
-              </li>
-            </ul>
-
-            <p className="sensee__lead">
-              Wildarion Technologies builds intelligent software, AI applications, web and mobile
-              experiences, and creative digital products.
-            </p>
-            <p className="sensee__p">
-              Grounded in real engineering and creative craft, we turn ambitious ideas into useful,
-              reliable digital solutions — combining AI, computer vision, full-stack systems, and
-              brand design under one roof.
-            </p>
-
-            <a className="lnk" href="#contact" data-verbe="Let’s talk">
-              Discuss your next project
-              <ArrowRightIcon />
+          <div className="about__btns">
+            <a
+              className="btn btn--accent"
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToTarget('#contact');
+              }}
+            >
+              Start a project <i className="fa-solid fa-arrow-right" aria-hidden="true" />
             </a>
-          </Reveal>
 
-          <Reveal delay={0.1}>
-            <dl className="sensee__chiffres">
-              <div className="sc">
-                <dt className="sr-only">Projects delivered</dt>
-                <dd>
-                  <span className="sc__n">
-                    <span className="sc__plus" aria-hidden="true">
-                      +
-                    </span>
-                    <CountUp target={27} />
-                  </span>
-                  <span className="sc__l label">Projects &amp; apps shipped</span>
-                </dd>
-              </div>
-              <div className="sc">
-                <dt className="sr-only">Portfolio websites</dt>
-                <dd>
-                  <a href="#expertises" style={{ display: 'block' }} data-verbe="View Portfolios">
-                    <span className="sc__n">
-                      <span className="sc__plus" aria-hidden="true">
-                        +
-                      </span>
-                      <CountUp target={5} />
-                    </span>
-                    <span className="sc__l label">Portfolio websites</span>
-                  </a>
-                </dd>
-              </div>
-              <div className="sc">
-                <dt className="sr-only">Core capabilities</dt>
-                <dd>
-                  <span className="sc__n">
-                    <CountUp target={13} />
-                  </span>
-                  <span className="sc__l label">Core capabilities</span>
-                </dd>
-              </div>
-              <div className="sc">
-                <dt className="sr-only">Team members</dt>
-                <dd>
-                  <span className="sc__n">
-                    <CountUp target={9} />
-                  </span>
-                  <span className="sc__l label">Builders &amp; creatives</span>
-                </dd>
-              </div>
-              <div className="sc">
-                <dt className="sr-only">R&amp;D products</dt>
-                <dd>
-                  <span className="sc__n">
-                    <CountUp target={7} />
-                  </span>
-                  <span className="sc__l label">AI &amp; lab products</span>
-                </dd>
-              </div>
-            </dl>
-          </Reveal>
-        </div>
-      </div>
+            <a
+              className="btn btn--ghost"
+              href={getWhatsAppUrl('Hi Wildarion Technologies! I would like to discuss a project.')}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i className="fa-brands fa-whatsapp" aria-hidden="true" /> WhatsApp HQ
+            </a>
 
-      {/* Infinite Marquee Strip */}
-      <div className="ag-vie" role="region" aria-label="Wildarion work and team gallery">
-        <div className="ag-vie__piste">
-          {[...MARQUEE_IMAGES, ...MARQUEE_IMAGES].map((item, idx) => (
-            <div className="ag-vie__ph" key={`${item.alt}-${idx}`}>
-              <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
-            </div>
-          ))}
+            <a
+              className="btn btn--ghost"
+              href="https://wildarion-technologies.github.io/visting-card/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i className="fa-solid fa-address-card" aria-hidden="true" /> Digital Card
+            </a>
+
+            <a
+              className="btn btn--ghost"
+              href="#verify"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToTarget('#verify');
+              }}
+            >
+              <i className="fa-solid fa-certificate" aria-hidden="true" /> Verify Certificate
+            </a>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 };

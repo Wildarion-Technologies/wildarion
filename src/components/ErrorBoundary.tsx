@@ -45,7 +45,7 @@ export class ErrorBoundary extends React.Component<
             <div>
               <button
                 type="button"
-                className="btn btn--papaye btn--sm"
+                className="btn btn--accent"
                 onClick={() => window.location.reload()}
               >
                 Reload Page

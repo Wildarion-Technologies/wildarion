@@ -1,99 +1,127 @@
 import React, { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { isTouchDevice } from '../utils/scroll';
+
+const TRAIL_LIFETIME = 420;
 
 export const CustomCursor: React.FC = () => {
-  const starRef = useRef<HTMLDivElement>(null);
-  const pillRef = useRef<HTMLDivElement>(null);
-  const [enabled, setEnabled] = useState(false);
-  const [verbe, setVerbe] = useState<string | null>(null);
-  const [pressed, setPressed] = useState(false);
-  const [textHover, setTextHover] = useState(false);
-  const [visible, setVisible] = useState(false);
+  const [touch, setTouch] = useState(true);
+  const trailRef = useRef<HTMLCanvasElement>(null);
+  const curRef = useRef<HTMLDivElement>(null);
+  const [isHover, setIsHover] = useState(false);
+  const [isDown, setIsDown] = useState(false);
+  const [label, setLabel] = useState('');
 
   useEffect(() => {
-    const mq = window.matchMedia('(pointer: fine)');
-    if (!mq.matches) return;
-    setEnabled(true);
-    document.body.classList.add('has-custom-cursor');
+    const coarse = isTouchDevice();
+    setTouch(coarse);
+    if (coarse) return;
 
-    let tx = window.innerWidth / 2;
-    let ty = window.innerHeight / 2;
-    let cx = tx;
-    let cy = ty;
-    let px = tx;
-    let py = ty;
-    let raf = 0;
+    const canvas = trailRef.current;
+    const cursorEl = curRef.current;
+    if (!canvas || !cursorEl) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const points: Array<{ x: number; y: number; t: number }> = [];
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    resize();
+
+    const quickX = gsap.quickTo(cursorEl, 'x', { duration: 0.12, ease: 'power3' });
+    const quickY = gsap.quickTo(cursorEl, 'y', { duration: 0.12, ease: 'power3' });
 
     const onMove = (e: MouseEvent) => {
-      tx = e.clientX;
-      ty = e.clientY;
-      setVisible(true);
+      quickX(e.clientX);
+      quickY(e.clientY);
+      points.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+    };
 
+    const onDown = () => setIsDown(true);
+    const onUp = () => setIsDown(false);
+
+    const onOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
-      const verbeEl = target?.closest?.('[data-verbe]') as HTMLElement | null;
-      setVerbe(verbeEl ? verbeEl.getAttribute('data-verbe') : null);
-
-      const isText = Boolean(
-        target?.closest?.('p, h1, h2, h3, h4, blockquote, li, input, textarea')
-      );
-      setTextHover(isText);
+      if (!target) return;
+      setIsHover(!!target.closest('a, button, input, textarea, [data-cursor], .sbar'));
+      const cursorElWithLabel = target.closest('[data-cursor]') as HTMLElement | null;
+      setLabel(cursorElWithLabel?.dataset.cursor || '');
     };
 
-    const onDown = () => setPressed(true);
-    const onUp = () => setPressed(false);
-    const onLeave = () => setVisible(false);
-
-    const tick = () => {
-      cx += (tx - cx) * 0.28;
-      cy += (ty - cy) * 0.28;
-      px += (tx - px) * 0.16;
-      py += (ty - py) * 0.16;
-
-      if (starRef.current) {
-        starRef.current.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+    const drawTrail = () => {
+      const now = performance.now();
+      while (points.length && now - points[0].t > TRAIL_LIFETIME) {
+        points.shift();
       }
-      if (pillRef.current) {
-        pillRef.current.style.transform = `translate3d(${px + 16}px, ${py + 16}px, 0)`;
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      if (points.length < 2) return;
+
+      ctx.lineCap = 'round';
+      ctx.strokeStyle =
+        getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#ff2d20';
+
+      for (let i = 1; i < points.length; i++) {
+        const p0 = points[i - 1];
+        const p1 = points[i];
+        const life = 1 - (now - p1.t) / TRAIL_LIFETIME;
+        ctx.globalAlpha = Math.max(0, life);
+        ctx.lineWidth = 1 + life * 5;
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.quadraticCurveTo(p0.x, p0.y, (p0.x + p1.x) / 2, (p0.y + p1.y) / 2);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.stroke();
       }
-      raf = requestAnimationFrame(tick);
+      ctx.globalAlpha = 1;
     };
 
-    window.addEventListener('mousemove', onMove, { passive: true });
+    window.addEventListener('resize', resize);
+    window.addEventListener('mousemove', onMove);
     window.addEventListener('mousedown', onDown);
     window.addEventListener('mouseup', onUp);
-    document.addEventListener('mouseleave', onLeave);
-    raf = requestAnimationFrame(tick);
+    document.addEventListener('mouseover', onOver);
+    gsap.ticker.add(drawTrail);
 
     return () => {
-      document.body.classList.remove('has-custom-cursor');
+      gsap.ticker.remove(drawTrail);
+      window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('mousedown', onDown);
       window.removeEventListener('mouseup', onUp);
-      document.removeEventListener('mouseleave', onLeave);
-      cancelAnimationFrame(raf);
+      document.removeEventListener('mouseover', onOver);
     };
   }, []);
 
-  if (!enabled) return null;
+  if (touch) return null;
 
   return (
-    <div
-      className={`curseur ${pressed ? 'is-appui' : ''}`}
-      style={{ opacity: visible ? 1 : 0 }}
-      aria-hidden="true"
-    >
-      <div className="curseur__etoile" ref={starRef}>
-        <i style={{ transform: textHover ? 'rotate(36deg)' : 'rotate(0deg)' }} />
-      </div>
+    <>
+      <canvas ref={trailRef} className="cursor-trail" aria-hidden="true" />
       <div
-        className="curseur__verbe"
-        ref={pillRef}
-        style={{
-          opacity: verbe ? 1 : 0,
-          scale: verbe ? 1 : 0.8,
-        }}
+        ref={curRef}
+        className={`cursor ${isHover ? 'is-hover' : ''} ${label ? 'is-label' : ''} ${
+          isDown ? 'is-down' : ''
+        }`}
+        aria-hidden="true"
       >
-        {verbe}
+        <svg className="cursor__arrow" viewBox="0 0 32 32" width="32" height="32">
+          <path
+            d="M4 3 L27 15 L16.5 17.5 L12 28 Z"
+            fill="var(--accent)"
+            stroke="var(--fg)"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+        </svg>
+        <span className="cursor__label">{label}</span>
       </div>
-    </div>
+    </>
   );
 };

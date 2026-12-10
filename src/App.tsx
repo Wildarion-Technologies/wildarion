@@ -1,62 +1,118 @@
-import React, { useEffect, useState } from 'react';
-import { WildarionProject } from './data/wildarion';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { PROJECTS, WildarionProject } from './data/wildarion';
+import { initSmoothScroll, isTouchDevice } from './utils/scroll';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { AppLoader } from './components/AppLoader';
 import { CustomCursor } from './components/CustomCursor';
-import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
+import { CustomScrollbar } from './components/CustomScrollbar';
+import { SiteNav } from './components/SiteNav';
+import { HeroHandle, HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
-import { ServicesSection } from './components/ServicesSection';
-import { WorkSection } from './components/WorkSection';
-import { TeamSection } from './components/TeamSection';
-import { CareersSection } from './components/CareersSection';
-import { CertificateVerification } from './components/CertificateVerification';
-import { ProcessAndContact } from './components/ProcessAndContact';
+import { SkillsSection } from './components/SkillsSection';
+import { TeamAndCareersSection } from './components/TeamAndCareersSection';
+import { WorkGallery3D } from './components/WorkGallery3D';
+import { VerifyAndFaqSection } from './components/VerifyAndFaqSection';
+import { ContactSection } from './components/ContactSection';
+import { PhysicsFooter } from './components/PhysicsFooter';
 import { ProjectModal } from './components/ProjectModal';
 
 export const App: React.FC = () => {
-  const [selectedProject, setSelectedProject] = useState<WildarionProject | null>(null);
+  const heroRef = useRef<HeroHandle>(null);
+  const [fontsReady, setFontsReady] = useState(false);
+  const [modalProject, setModalProject] = useState<WildarionProject | null>(null);
+  const [modalList, setModalList] = useState<WildarionProject[]>(PROJECTS);
+  const [modalOrigin, setModalOrigin] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
-    const onContextMenu = (e: MouseEvent) => {
-      e.preventDefault();
-    };
+    const lenis = initSmoothScroll();
+    lenis?.stop();
+    window.scrollTo(0, 0);
 
-    const onKeyDown = (e: KeyboardEvent) => {
-      const key = e.key.toLowerCase();
-      const isF12 = e.key === 'F12' || e.keyCode === 123;
-      const isCtrlShiftDev = (e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c', 'k'].includes(key);
-      const isMacDev = e.metaKey && e.altKey && ['i', 'j', 'c', 'u'].includes(key);
-      const isViewSource = (e.ctrlKey || e.metaKey) && key === 'u';
-
-      if (isF12 || isCtrlShiftDev || isMacDev || isViewSource) {
-        e.preventDefault();
-        e.stopPropagation();
+    let active = true;
+    const waitReady = async () => {
+      try {
+        await document.fonts.ready;
+      } catch {
+        /* ignore */
       }
+      if (active) setFontsReady(true);
     };
+    waitReady();
 
-    document.addEventListener('contextmenu', onContextMenu);
-    window.addEventListener('keydown', onKeyDown, true);
     return () => {
-      document.removeEventListener('contextmenu', onContextMenu);
-      window.removeEventListener('keydown', onKeyDown, true);
+      active = false;
     };
   }, []);
 
+  const handleLoaderComplete = useCallback(() => {
+    const lenis = initSmoothScroll();
+    ScrollTrigger.refresh();
+
+    if (!isTouchDevice()) {
+      document.querySelectorAll<HTMLElement>('.btn, .socials a, .theme-toggle').forEach((el) => {
+        if (el.dataset.magBound === '1') return;
+        el.dataset.magBound = '1';
+        el.addEventListener('mousemove', (e) => {
+          const rect = el.getBoundingClientRect();
+          gsap.to(el, {
+            x: (e.clientX - rect.left - rect.width / 2) * 0.28,
+            y: (e.clientY - rect.top - rect.height / 2) * 0.28,
+            duration: 0.35,
+            ease: 'power3.out',
+          });
+        });
+        el.addEventListener('mouseleave', () => {
+          gsap.to(el, { x: 0, y: 0, duration: 0.65, ease: 'elastic.out(1, 0.4)' });
+        });
+      });
+    }
+
+    const intro = heroRef.current?.playIntro();
+    const tl = gsap.timeline();
+    if (intro) tl.add(intro);
+    tl.from(
+      '.nav > *',
+      { y: -26, opacity: 0, duration: 0.75, stagger: 0.07, ease: 'power3.out' },
+      '<0.1'
+    ).add(() => {
+      lenis?.start();
+    });
+  }, []);
+
+  const handleSelectProject = useCallback(
+    (project: WildarionProject, list: WildarionProject[], origin: { x: number; y: number }) => {
+      setModalList(list);
+      setModalOrigin(origin);
+      setModalProject(project);
+    },
+    []
+  );
+
   return (
     <ErrorBoundary>
+      <AppLoader ready={fontsReady} onComplete={handleLoaderComplete} />
       <CustomCursor />
-      <Navbar />
-      <main id="contenu">
-        <Hero />
+      <CustomScrollbar />
+      <SiteNav />
+      <main>
+        <HeroSection ref={heroRef} />
         <AboutSection />
-        <ServicesSection onSelectProject={setSelectedProject} />
-        <WorkSection onSelectProject={setSelectedProject} />
-        <TeamSection />
-        <CareersSection />
-        <CertificateVerification />
-        <ProcessAndContact />
+        <SkillsSection />
+        <TeamAndCareersSection />
+        <WorkGallery3D onSelectProject={handleSelectProject} />
+        <VerifyAndFaqSection />
+        <ContactSection />
       </main>
-      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      <PhysicsFooter />
+      <ProjectModal
+        project={modalProject}
+        list={modalList}
+        origin={modalOrigin}
+        onClose={() => setModalProject(null)}
+        onNavigate={(next) => setModalProject(next)}
+      />
     </ErrorBoundary>
   );
 };
