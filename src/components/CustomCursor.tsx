@@ -4,8 +4,12 @@ import { isTouchDevice } from '../utils/scroll';
 
 const TRAIL_LIFETIME = 420;
 
+const shouldDisableCustomCursor = () =>
+  isTouchDevice() ||
+  (typeof window !== 'undefined' && !window.matchMedia('(pointer: fine)').matches);
+
 export const CustomCursor: React.FC = () => {
-  const [touch, setTouch] = useState(true);
+  const [disabled, setDisabled] = useState<boolean>(() => shouldDisableCustomCursor());
   const trailRef = useRef<HTMLCanvasElement>(null);
   const curRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -14,9 +18,21 @@ export const CustomCursor: React.FC = () => {
   const [label, setLabel] = useState('');
 
   useEffect(() => {
-    const coarse = isTouchDevice();
-    setTouch(coarse);
-    if (coarse) return;
+    const syncMode = () => setDisabled(shouldDisableCustomCursor());
+    syncMode();
+
+    const fineQuery = window.matchMedia('(pointer: fine)');
+    const coarseQuery = window.matchMedia('(hover: none) and (pointer: coarse)');
+    fineQuery.addEventListener?.('change', syncMode);
+    coarseQuery.addEventListener?.('change', syncMode);
+    return () => {
+      fineQuery.removeEventListener?.('change', syncMode);
+      coarseQuery.removeEventListener?.('change', syncMode);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (disabled) return;
 
     const canvas = trailRef.current;
     const cursorEl = curRef.current;
@@ -26,6 +42,7 @@ export const CustomCursor: React.FC = () => {
     if (!ctx) return;
 
     const points: Array<{ x: number; y: number; t: number }> = [];
+    let hasMoved = false;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -40,9 +57,14 @@ export const CustomCursor: React.FC = () => {
     const quickY = gsap.quickTo(cursorEl, 'y', { duration: 0.08, ease: 'power3.out' });
 
     const onMove = (e: MouseEvent) => {
+      if (!hasMoved) {
+        hasMoved = true;
+        gsap.set(cursorEl, { x: e.clientX, y: e.clientY });
+      } else {
+        quickX(e.clientX);
+        quickY(e.clientY);
+      }
       setVisible(true);
-      quickX(e.clientX);
-      quickY(e.clientY);
       points.push({ x: e.clientX, y: e.clientY, t: performance.now() });
     };
 
@@ -91,6 +113,7 @@ export const CustomCursor: React.FC = () => {
     window.addEventListener('resize', resize);
     window.addEventListener('mousemove', onMove);
     document.addEventListener('mouseleave', onLeaveDoc);
+    window.addEventListener('blur', onLeaveDoc);
     window.addEventListener('mousedown', onDown);
     window.addEventListener('mouseup', onUp);
     document.addEventListener('mouseover', onOver);
@@ -101,13 +124,14 @@ export const CustomCursor: React.FC = () => {
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onMove);
       document.removeEventListener('mouseleave', onLeaveDoc);
+      window.removeEventListener('blur', onLeaveDoc);
       window.removeEventListener('mousedown', onDown);
       window.removeEventListener('mouseup', onUp);
       document.removeEventListener('mouseover', onOver);
     };
-  }, []);
+  }, [disabled]);
 
-  if (touch) return null;
+  if (disabled) return null;
 
   return (
     <>
