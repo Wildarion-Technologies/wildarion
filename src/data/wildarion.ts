@@ -598,10 +598,10 @@ export const TEAM_MEMBERS: WildarionTeamMember[] = [
   {
     id: 'member-10',
     name: 'Shyam Ganesh S',
-    role: 'Tech Team · Network Engineer',
+    role: 'Senior Network Engineer',
     image: './assets/images/team/member-10.jpg',
-    bio: 'Designs, secures, and maintains reliable network infrastructure, cloud connectivity, and enterprise routing systems across Wildarion deployments.',
-    focus: 'Networking · Infrastructure & Security',
+    bio: 'Architects, secures, and maintains high-reliability network infrastructure, cloud connectivity, and enterprise routing systems across Wildarion deployments.',
+    focus: 'Senior Network · Infrastructure & Security',
   },
 ];
 
