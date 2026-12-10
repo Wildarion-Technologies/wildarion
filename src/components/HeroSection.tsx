@@ -21,8 +21,9 @@ const HERO_TEAM_FRAMES = [
   { name: 'Vishal Rao M', role: 'Senior iOS Developer', src: './assets/images/hero-team/04-vishal.png' },
   { name: 'Suriya Priyan J.', role: 'Full-Stack Web Engineer', src: './assets/images/hero-team/05-suriya.png' },
   { name: 'Sanjay Ram. CK', role: 'Frontend Systems', src: './assets/images/hero-team/06-sanjay.png' },
-  { name: 'Kavusik', role: 'UI/UX & Strategy', src: './assets/images/hero-team/07-kavusik.png' },
-  { name: 'Sivvasubramaniyan', role: 'Motion & Creative Tech', src: './assets/images/hero-team/08-sivva.png' },
+  // Hidden from hero carousel until custom illustrated hoodie portraits are ready:
+  // { name: 'Kavusik', role: 'UI/UX & Strategy', src: './assets/images/hero-team/07-kavusik.png' },
+  // { name: 'Sivvasubramaniyan', role: 'Motion & Creative Tech', src: './assets/images/hero-team/08-sivva.png' },
   { name: 'Sivamoorthy', role: 'Backend & APIs', src: './assets/images/hero-team/09-sivamoorthy.png' },
 ];
 
