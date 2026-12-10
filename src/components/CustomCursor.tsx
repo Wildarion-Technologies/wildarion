@@ -93,7 +93,7 @@ export const CustomCursor: React.FC = () => {
 
       ctx.lineCap = 'round';
       ctx.strokeStyle =
-        getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#ff2d20';
+        getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#FC622A';
 
       for (let i = 1; i < points.length; i++) {
         const p0 = points[i - 1];
