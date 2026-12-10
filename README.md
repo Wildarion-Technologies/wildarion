@@ -2,7 +2,7 @@
 
 <img src="public/assets/images/logo.png" alt="Wildarion Technologies" width="96" />
 
-# Wildarion Technologies
+# Wildarion Technologies — Editorial v2
 
 **Engineering Intelligence. Building What's Next.**
 
@@ -12,26 +12,48 @@
 
 <br />
 
-[Live Site (v1)](https://wildarion-technologies.github.io/wildarion/) · [Editorial v2 Preview](https://wildarion-technologies.github.io/wildarion/v2/) · [Netlify Redirect](https://wildarion.netlify.app/) · [Releases](https://github.com/Wildarion-Technologies/wildarion/releases) · [GitHub Organization](https://github.com/Wildarion-Technologies) · [Email](mailto:wildarion.team@gmail.com)
+[Editorial v2 Live](https://wildarion-technologies.github.io/wildarion/v2/) · [Production v1](https://wildarion-technologies.github.io/wildarion/) · [Releases](https://github.com/Wildarion-Technologies/wildarion/releases) · [Changelog](CHANGELOG.md) · [GitHub Organization](https://github.com/Wildarion-Technologies) · [Email](mailto:wildarion.team@gmail.com)
 
 </div>
 
 ---
 
-## Branches & Deployments
+## Website Preview (Editorial v2)
 
-| Branch | Release | Purpose | Live URL |
-|---|---|---|---|
-| `main` | `v1.0.0` | Production v1 website (Bitwip theme) | https://wildarion-technologies.github.io/wildarion/ |
-| `v1` | `v1.0.0` | Snapshot & maintenance branch for v1 | Tracks `main` |
-| `v2` | `v2.0.1` | Editorial v2 website (`GSAP` + `Lenis` + `Matter.js`) | https://wildarion-technologies.github.io/wildarion/v2/ |
-| `legacy-backup` | `v0.1.0-legacy` | Archived Aug 2026 static site | Archive branch |
+<p align="center">
+  <img src="docs/v2-hero.png" alt="Wildarion Technologies v2 — Hero &amp; Crew Canvas" />
+</p>
 
-See [CHANGELOG.md](CHANGELOG.md) for detailed release notes and commit history.
+<table align="center">
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/v2-about.png" alt="About Wildarion v2" />
+      <br />
+      <sub><strong>About Wildarion &amp; Studio Overview</strong></sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/v2-work.png" alt="3D Work Corridor" />
+      <br />
+      <sub><strong>3D Project Corridor &amp; Discipline Filters</strong></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/v2-contact.png" alt="Contact &amp; WhatsApp Inquiry" />
+      <br />
+      <sub><strong>Contact, Vellore HQ QR &amp; WhatsApp Form</strong></sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/v2-footer.png" alt="Matter.js Physics Footer" />
+      <br />
+      <sub><strong>Interactive Matter.js Physics Footer</strong></sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## Editorial v2 Highlights (`v2` branch)
+## Editorial v2 Highlights
 
 - **Preloader & Scroll-Driven Hero (`AppLoader.tsx`, `HeroSection.tsx`):** 5-column curtain reveal synced with the hero entrance, plus a scroll-scrubbed canvas cycling through illustrated team hoodie portraits with `gsap.matchMedia()` mobile/desktop layout handling.
 - **3D Project Corridor & Liquid-Ripple Modal (`WorkGallery3D.tsx`, `ProjectModal.tsx`):** Interactive 3D project gallery filterable by discipline (`All`, `AI & Vision`, `Web & Mobile`, `Brand & 3D`, `Cloud & Apps`, `Portfolios`) with SVG displacement modal details.
@@ -41,38 +63,14 @@ See [CHANGELOG.md](CHANGELOG.md) for detailed release notes and commit history.
 
 ---
 
-## Website Preview (v1 Reference)
+## Branches & Deployments
 
-<p align="center">
-  <img src="docs/website-hero.png" alt="Wildarion Technologies — Hero" />
-</p>
-
-<table align="center">
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <img src="docs/website-about.png" alt="About Wildarion" />
-      <br />
-      <sub><strong>About Wildarion</strong></sub>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <img src="docs/website-process.png" alt="Process &amp; Vellore HQ" />
-      <br />
-      <sub><strong>Process &amp; Vellore HQ</strong></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <img src="docs/website-contact.png" alt="Contact &amp; Project Inquiry" />
-      <br />
-      <sub><strong>Contact</strong></sub>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <img src="docs/website-footer.png" alt="Footer &amp; Company Info" />
-      <br />
-      <sub><strong>Footer &amp; Company Info</strong></sub>
-    </td>
-  </tr>
-</table>
+| Branch | Release | Purpose | Live URL |
+|---|---|---|---|
+| `v2` | `v2.0.1` | Editorial v2 website (`GSAP` + `Lenis` + `Matter.js`) | https://wildarion-technologies.github.io/wildarion/v2/ |
+| `main` | `v1.0.0` | Production v1 website (Bitwip theme) | https://wildarion-technologies.github.io/wildarion/ |
+| `v1` | `v1.0.0` | Snapshot & maintenance branch for v1 | Tracks `main` |
+| `legacy-backup` | `v0.1.0-legacy` | Archived Aug 2026 static site | Archive branch |
 
 ---
 
@@ -81,7 +79,7 @@ See [CHANGELOG.md](CHANGELOG.md) for detailed release notes and commit history.
 - **Framework & Build:** React 19 + TypeScript 5.7 + Vite 6
 - **Animation & Smooth Scroll:** GSAP 3 (`ScrollTrigger`, `matchMedia`) + Lenis + Framer Motion
 - **Physics, Fonts & Icons:** Matter.js + self-hosted `@fontsource/anton`, `@fontsource/space-grotesk`, `@fortawesome/fontawesome-free`, and Lucide React
-- **Deployment & CI/CD:** GitHub Actions ([deploy.yml](.github/workflows/deploy.yml) & [ci-v2.yml](.github/workflows/ci-v2.yml)) → GitHub Pages (`/` from `main`, `/v2/` from `v2`)
+- **Deployment & CI/CD:** GitHub Actions ([deploy.yml](.github/workflows/deploy.yml) & [ci-v2.yml](.github/workflows/ci-v2.yml)) → GitHub Pages (`/v2/` from `v2`, `/` from `main`)
 
 ---
 
@@ -90,7 +88,7 @@ See [CHANGELOG.md](CHANGELOG.md) for detailed release notes and commit history.
 ```text
 wildarion/
 ├── .github/workflows/   # GitHub Pages deploy & v1/v2 branch CI
-├── docs/                # Reference website screenshots
+├── docs/                # Website screenshots (v2-*.png, website-*.png)
 ├── public/              # Static assets, team/hero portraits, icons, manifest
 ├── src/
 │   ├── components/      # AppLoader, HeroSection, WorkGallery3D, PhysicsFooter, etc.
