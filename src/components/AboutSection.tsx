@@ -146,7 +146,7 @@ export const AboutSection: React.FC = () => {
                 <dt className="sr-only">Team members</dt>
                 <dd>
                   <span className="sc__n">
-                    <CountUp target={9} />
+                    <CountUp target={10} />
                   </span>
                   <span className="sc__l label">Builders &amp; creatives</span>
                 </dd>
