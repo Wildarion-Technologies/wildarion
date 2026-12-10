@@ -142,7 +142,7 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ onSelectProject })
         const rz = Math.sin(time * 0.4 + slot.ph) * 3;
 
         el.style.opacity = opacity.toFixed(3);
-        el.style.pointerEvents = opacity > 0.5 ? 'auto' : 'none';
+        el.style.pointerEvents = opacity > 0.2 ? 'auto' : 'none';
         el.style.transform = `translate3d(-50%, -50%, 0) translate3d(${x.toFixed(1)}px, ${y.toFixed(
           1
         )}px, ${z.toFixed(1)}px) rotateY(${slot.ry.toFixed(1)}deg) rotateZ(${rz.toFixed(2)}deg)`;

@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [editorial-v2]
+    branches: [editorial-v2, main]
   workflow_dispatch:
 
 permissions:

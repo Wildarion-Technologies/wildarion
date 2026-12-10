@@ -1,4 +1,4 @@
-import React, { useEffect, useImperativeHandle, useRef } from 'react';
+import React, { useEffect, useImperativeHandle, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
@@ -14,12 +14,25 @@ export interface HeroHandle {
   playIntro: () => gsap.core.Timeline;
 }
 
+const HERO_TEAM_FRAMES = [
+  { name: 'M Kaushal Maran', role: 'Founder & HR', src: './assets/images/hero-team/01-kaushal.png' },
+  { name: 'M Sarvesh Maran', role: 'Co-Founder · AI & CV', src: './assets/images/hero-team/02-sarvesh.png' },
+  { name: 'Sivakumar.V.', role: 'Co-Founder & CTO', src: './assets/images/hero-team/03-sivakumar.png' },
+  { name: 'Vishal Rao M', role: 'Senior iOS Developer', src: './assets/images/hero-team/04-vishal.png' },
+  { name: 'Suriya Priyan J.', role: 'Full-Stack Web Engineer', src: './assets/images/hero-team/05-suriya.png' },
+  { name: 'Sanjay Ram. CK', role: 'Frontend Systems', src: './assets/images/hero-team/06-sanjay.png' },
+  { name: 'Kavusik', role: 'UI/UX & Strategy', src: './assets/images/hero-team/07-kavusik.png' },
+  { name: 'Sivvasubramaniyan', role: 'Motion & Creative Tech', src: './assets/images/hero-team/08-sivva.png' },
+  { name: 'Sivamoorthy', role: 'Backend & APIs', src: './assets/images/hero-team/09-sivamoorthy.png' },
+];
+
 export const HeroSection = React.forwardRef<HeroHandle>((_, ref) => {
   const heroRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const trackARef = useRef<HTMLDivElement>(null);
   const trackBRef = useRef<HTMLDivElement>(null);
   const roleElsRef = useRef<(HTMLElement | null)[]>([]);
+  const [activeMemberIdx, setActiveMemberIdx] = useState(0);
 
   useImperativeHandle(ref, () => ({
     playIntro: () => {
@@ -35,9 +48,9 @@ export const HeroSection = React.forwardRef<HeroHandle>((_, ref) => {
         .from(
           '.hero__canvas',
           {
-            y: 100,
+            y: 120,
             opacity: 0,
-            duration: 1.2,
+            duration: 1.25,
             ease: 'expo.out',
           },
           0.1
@@ -78,47 +91,17 @@ export const HeroSection = React.forwardRef<HeroHandle>((_, ref) => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const logoImg = new Image();
-    let logoLoaded = false;
-    logoImg.onload = () => {
-      logoLoaded = true;
-    };
-    logoImg.src = './assets/images/logo.png';
+    // Preload all 9 transparent illustrated team member portraits
+    const loadedImgs: HTMLImageElement[] = HERO_TEAM_FRAMES.map((frame) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = frame.src;
+      return img;
+    });
 
     const state = { progress: 0 };
     const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
-
-    // Precompute icosahedron / geodesic vertices & edges for 3D architectural sculpture
-    const phi = (1 + Math.sqrt(5)) / 2;
-    const rawVerts: [number, number, number][] = [
-      [-1, phi, 0],
-      [1, phi, 0],
-      [-1, -phi, 0],
-      [1, -phi, 0],
-      [0, -1, phi],
-      [0, 1, phi],
-      [0, -1, -phi],
-      [0, 1, -phi],
-      [phi, 0, -1],
-      [phi, 0, 1],
-      [-phi, 0, -1],
-      [-phi, 0, 1],
-    ];
-    const verts = rawVerts.map(([x, y, z]) => {
-      const len = Math.hypot(x, y, z);
-      return [x / len, y / len, z / len] as [number, number, number];
-    });
-    const edges: [number, number][] = [];
-    for (let i = 0; i < verts.length; i++) {
-      for (let j = i + 1; j < verts.length; j++) {
-        const d = Math.hypot(
-          verts[i][0] - verts[j][0],
-          verts[i][1] - verts[j][1],
-          verts[i][2] - verts[j][2]
-        );
-        if (d < 1.15) edges.push([i, j]);
-      }
-    }
+    let lastShownIdx = -1;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -135,140 +118,86 @@ export const HeroSection = React.forwardRef<HeroHandle>((_, ref) => {
       pointer.y = e.clientY / window.innerHeight - 0.5;
     };
 
-    let animTime = 0;
-    const renderCanvas = (_time: number, delta: number) => {
+    const drawPortrait = (
+      img: HTMLImageElement,
+      w: number,
+      h: number,
+      alpha: number,
+      offsetX: number,
+      scaleMul: number,
+      tiltRad: number
+    ) => {
+      if (!img.complete || !img.naturalWidth || alpha <= 0.01) return;
+      const imgAspect = img.naturalWidth / img.naturalHeight;
+      const targetH = Math.min(h * 0.84, w * 0.72) * scaleMul;
+      const targetW = targetH * imgAspect;
+      const cx = w / 2 + offsetX + pointer.sx * 24;
+      const bottomY = h + 8;
+      const cy = bottomY - targetH / 2 + pointer.sy * 12;
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(cx, cy);
+      ctx.rotate(tiltRad);
+      ctx.drawImage(img, -targetW / 2, -targetH / 2, targetW, targetH);
+      ctx.restore();
+    };
+
+    let idleTime = 0;
+    const renderFrame = (_time: number, delta: number) => {
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
       if (!w || !h) return;
 
-      animTime += Math.min(delta, 40) * 0.001;
-      pointer.sx += (pointer.x - pointer.sx) * 0.07;
-      pointer.sy += (pointer.y - pointer.sy) * 0.07;
-
-      const styles = getComputedStyle(document.documentElement);
-      const fg = styles.getPropertyValue('--fg').trim() || '#0d0d0d';
-      const accent = styles.getPropertyValue('--accent').trim() || '#ff2d20';
-      const bg = styles.getPropertyValue('--bg').trim() || '#f4f2ee';
+      idleTime += Math.min(delta, 40) * 0.001;
+      pointer.sx += (pointer.x - pointer.sx) * 0.08;
+      pointer.sy += (pointer.y - pointer.sy) * 0.08;
 
       ctx.clearRect(0, 0, w, h);
 
-      const cx = w / 2 + pointer.sx * 28;
-      const cy = h * 0.53 + pointer.sy * 18;
-      const baseR = Math.min(w, h) * (w < 860 ? 0.29 : 0.25);
-      const scrollSpin = state.progress * Math.PI * 2;
-      const scaleBoost = 1 + Math.sin(state.progress * Math.PI) * 0.14;
-      const R = baseR * scaleBoost;
+      const count = HERO_TEAM_FRAMES.length;
+      const scaled = Math.max(0, Math.min(count - 1, state.progress * (count - 1)));
+      const idxA = Math.floor(scaled);
+      const idxB = Math.min(count - 1, idxA + 1);
+      const frac = scaled - idxA;
 
-      const rotY = animTime * 0.38 + scrollSpin + pointer.sx * 0.6;
-      const rotX = 0.42 + Math.sin(animTime * 0.3) * 0.12 + state.progress * 0.9 + pointer.sy * 0.4;
-
-      const cosY = Math.cos(rotY);
-      const sinY = Math.sin(rotY);
-      const cosX = Math.cos(rotX);
-      const sinX = Math.sin(rotX);
-
-      // Outer precision orbital rings
-      ctx.save();
-      ctx.translate(cx, cy);
-
-      ctx.strokeStyle = fg;
-      ctx.globalAlpha = 0.22;
-      ctx.lineWidth = 1.25;
-      ctx.beginPath();
-      ctx.arc(0, 0, R * 1.32, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.save();
-      ctx.rotate(scrollSpin * 0.65 + animTime * 0.2);
-      ctx.strokeStyle = accent;
-      ctx.globalAlpha = 0.85;
-      ctx.lineWidth = 2.5;
-      ctx.setLineDash([28, 16, 8, 16]);
-      ctx.beginPath();
-      ctx.arc(0, 0, R * 1.18, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-
-      // Cardinal ticks
-      for (let t = 0; t < 24; t++) {
-        const a = (t / 24) * Math.PI * 2 - scrollSpin * 0.25;
-        const rIn = t % 6 === 0 ? R * 1.26 : R * 1.3;
-        const rOut = R * 1.36;
-        ctx.strokeStyle = t % 6 === 0 ? accent : fg;
-        ctx.globalAlpha = t % 6 === 0 ? 0.9 : 0.3;
-        ctx.lineWidth = t % 6 === 0 ? 2 : 1;
-        ctx.beginPath();
-        ctx.moveTo(Math.cos(a) * rIn, Math.sin(a) * rIn);
-        ctx.lineTo(Math.cos(a) * rOut, Math.sin(a) * rOut);
-        ctx.stroke();
-      }
-      ctx.restore();
-
-      // Project 3D wireframe polyhedron
-      const projected = verts.map(([vx, vy, vz]) => {
-        const x1 = vx * cosY - vz * sinY;
-        const z1 = vx * sinY + vz * cosY;
-        const y2 = vy * cosX - z1 * sinX;
-        const z2 = vy * sinX + z1 * cosX;
-        const depth = 3.2 / (3.2 - z2);
-        return {
-          x: cx + x1 * R * depth,
-          y: cy + y2 * R * depth,
-          z: z2,
-          depth,
-        };
-      });
-
-      // Draw wireframe edges
-      edges.forEach(([a, b], idx) => {
-        const pa = projected[a];
-        const pb = projected[b];
-        const avgZ = (pa.z + pb.z) / 2;
-        const front = avgZ > 0;
-        ctx.strokeStyle = idx % 5 === 0 ? accent : fg;
-        ctx.globalAlpha = front ? 0.88 : 0.2;
-        ctx.lineWidth = front ? 2.2 : 1;
-        ctx.beginPath();
-        ctx.moveTo(pa.x, pa.y);
-        ctx.lineTo(pb.x, pb.y);
-        ctx.stroke();
-      });
-
-      // Draw vertex nodes
-      projected.forEach((p, idx) => {
-        ctx.fillStyle = idx % 3 === 0 ? accent : fg;
-        ctx.globalAlpha = p.z > 0 ? 0.95 : 0.25;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, (p.z > 0 ? 4.5 : 2.5) * p.depth, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      // Center core disc + Wildarion emblem
-      const coreR = R * 0.44;
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = bg;
-      ctx.beginPath();
-      ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = accent;
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
-      ctx.stroke();
-
-      if (logoLoaded) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(cx, cy, coreR - 6, 0, Math.PI * 2);
-        ctx.clip();
-        const imgSize = (coreR - 6) * 1.72;
-        ctx.drawImage(logoImg, cx - imgSize / 2, cy - imgSize / 2, imgSize, imgSize);
-        ctx.restore();
+      const displayIdx = frac > 0.5 ? idxB : idxA;
+      if (displayIdx !== lastShownIdx) {
+        lastShownIdx = displayIdx;
+        setActiveMemberIdx(displayIdx);
       }
 
-      // Soft bottom feather fade matching reference
-      const fadeH = h * 0.08;
+      const sway = Math.sin(idleTime * 1.4) * 0.014 + pointer.sx * 0.04;
+      const breatheScale = 1 + Math.sin(idleTime * 1.1) * 0.012;
+
+      if (frac < 0.02 || idxA === idxB) {
+        drawPortrait(loadedImgs[idxA], w, h, 1, 0, breatheScale, sway);
+      } else {
+        // Smooth kinetic turn-and-slide transition between consecutive team members
+        const easeFrac = frac * frac * (3 - 2 * frac);
+        const shift = w * 0.14;
+        drawPortrait(
+          loadedImgs[idxA],
+          w,
+          h,
+          1 - easeFrac,
+          -easeFrac * shift,
+          breatheScale * (1 - easeFrac * 0.06),
+          sway - easeFrac * 0.06
+        );
+        drawPortrait(
+          loadedImgs[idxB],
+          w,
+          h,
+          easeFrac,
+          (1 - easeFrac) * shift,
+          breatheScale * (0.94 + easeFrac * 0.06),
+          sway + (1 - easeFrac) * 0.06
+        );
+      }
+
+      // Soft bottom feather fade matching reference canvas
+      const fadeH = h * 0.06;
       const grad = ctx.createLinearGradient(0, h - fadeH, 0, h);
       grad.addColorStop(0, 'rgba(0,0,0,1)');
       grad.addColorStop(1, 'rgba(0,0,0,0)');
@@ -278,7 +207,7 @@ export const HeroSection = React.forwardRef<HeroHandle>((_, ref) => {
       ctx.globalCompositeOperation = 'source-over';
     };
 
-    gsap.ticker.add(renderCanvas);
+    gsap.ticker.add(renderFrame);
     window.addEventListener('resize', resize);
     if (!isTouchDevice()) {
       window.addEventListener('mousemove', onPointerMove);
@@ -325,7 +254,9 @@ export const HeroSection = React.forwardRef<HeroHandle>((_, ref) => {
       ScrollTrigger.create({
         onUpdate: (self) => {
           const boost = Math.min(Math.abs(self.getVelocity()) / 300, 6);
-          tapeTweens.forEach((tw) => gsap.to(tw, { timeScale: 1 + boost, duration: 0.2, overwrite: true }));
+          tapeTweens.forEach((tw) =>
+            gsap.to(tw, { timeScale: 1 + boost, duration: 0.2, overwrite: true })
+          );
           gsap.delayedCall(0.25, () =>
             tapeTweens.forEach((tw) => gsap.to(tw, { timeScale: 1, duration: 0.8 }))
           );
@@ -349,8 +280,8 @@ export const HeroSection = React.forwardRef<HeroHandle>((_, ref) => {
         .to(state, { progress: 1, duration: 1 }, 0)
         .to('.hero__bigname .l1', { xPercent: -18, duration: 1 }, 0)
         .to('.hero__bigname .l2', { xPercent: 18, duration: 1 }, 0)
-        .to('.hero-tape-a', { yPercent: -260, rotate: -11, duration: 1 }, 0)
-        .to('.hero-tape-b', { yPercent: 160, rotate: 9, duration: 1 }, 0);
+        .to('.hero-tape-a', { yPercent: -240, rotate: -11, duration: 1 }, 0)
+        .to('.hero-tape-b', { yPercent: 150, rotate: 9, duration: 1 }, 0);
 
       if (isMobile) {
         gsap.set('.hero__meta--left', { autoAlpha: 0, y: 60 });
@@ -379,7 +310,7 @@ export const HeroSection = React.forwardRef<HeroHandle>((_, ref) => {
     }, heroEl);
 
     return () => {
-      gsap.ticker.remove(renderCanvas);
+      gsap.ticker.remove(renderFrame);
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onPointerMove);
       if (roleInterval) window.clearInterval(roleInterval);
@@ -389,6 +320,7 @@ export const HeroSection = React.forwardRef<HeroHandle>((_, ref) => {
 
   const repeatedA = [...HERO_TAPE_A, ...HERO_TAPE_A, ...HERO_TAPE_A, ...HERO_TAPE_A];
   const repeatedB = [...HERO_TAPE_B, ...HERO_TAPE_B, ...HERO_TAPE_B, ...HERO_TAPE_B];
+  const activeMember = HERO_TEAM_FRAMES[activeMemberIdx];
 
   return (
     <section id="top" className="hero" ref={heroRef}>
@@ -430,6 +362,14 @@ export const HeroSection = React.forwardRef<HeroHandle>((_, ref) => {
           <span className="ow w3">
             <span>SCALE.</span>
           </span>
+        </div>
+
+        <div className="hero__crew-pill" aria-live="polite">
+          <span className="hero__crew-num">
+            {String(activeMemberIdx + 1).padStart(2, '0')} / {String(HERO_TEAM_FRAMES.length).padStart(2, '0')}
+          </span>
+          <strong>{activeMember.name}</strong>
+          <span>· {activeMember.role}</span>
         </div>
 
         <div className="hero__meta hero__meta--left">

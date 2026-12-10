@@ -77,7 +77,9 @@ export const SiteNav: React.FC = () => {
     <header className={`nav ${scrolled ? 'is-scrolled' : ''}`}>
       <a href="#top" className="nav__logo" onClick={(e) => handleNavClick(e, '#top')}>
         <img src="./assets/images/logo.png" alt="Wildarion Technologies" width={28} height={28} />
-        WILDARION<span>.</span>
+        <span className="nav__wordmark">
+          WILDARION<span>.</span>
+        </span>
       </a>
 
       <nav className="nav__links" aria-label="Primary Navigation">

@@ -8,6 +8,7 @@ export const CustomCursor: React.FC = () => {
   const [touch, setTouch] = useState(true);
   const trailRef = useRef<HTMLCanvasElement>(null);
   const curRef = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
   const [isHover, setIsHover] = useState(false);
   const [isDown, setIsDown] = useState(false);
   const [label, setLabel] = useState('');
@@ -35,22 +36,27 @@ export const CustomCursor: React.FC = () => {
 
     resize();
 
-    const quickX = gsap.quickTo(cursorEl, 'x', { duration: 0.12, ease: 'power3' });
-    const quickY = gsap.quickTo(cursorEl, 'y', { duration: 0.12, ease: 'power3' });
+    const quickX = gsap.quickTo(cursorEl, 'x', { duration: 0.08, ease: 'power3.out' });
+    const quickY = gsap.quickTo(cursorEl, 'y', { duration: 0.08, ease: 'power3.out' });
 
     const onMove = (e: MouseEvent) => {
+      setVisible(true);
       quickX(e.clientX);
       quickY(e.clientY);
       points.push({ x: e.clientX, y: e.clientY, t: performance.now() });
     };
 
+    const onLeaveDoc = () => setVisible(false);
     const onDown = () => setIsDown(true);
     const onUp = () => setIsDown(false);
 
     const onOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
       if (!target) return;
-      setIsHover(!!target.closest('a, button, input, textarea, [data-cursor], .sbar'));
+      const interactive = target.closest(
+        'a, button, input, textarea, select, [role="button"], [role="tab"], [data-cursor], .sbar'
+      );
+      setIsHover(!!interactive);
       const cursorElWithLabel = target.closest('[data-cursor]') as HTMLElement | null;
       setLabel(cursorElWithLabel?.dataset.cursor || '');
     };
@@ -84,6 +90,7 @@ export const CustomCursor: React.FC = () => {
 
     window.addEventListener('resize', resize);
     window.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseleave', onLeaveDoc);
     window.addEventListener('mousedown', onDown);
     window.addEventListener('mouseup', onUp);
     document.addEventListener('mouseover', onOver);
@@ -93,6 +100,7 @@ export const CustomCursor: React.FC = () => {
       gsap.ticker.remove(drawTrail);
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseleave', onLeaveDoc);
       window.removeEventListener('mousedown', onDown);
       window.removeEventListener('mouseup', onUp);
       document.removeEventListener('mouseover', onOver);
@@ -106,11 +114,12 @@ export const CustomCursor: React.FC = () => {
       <canvas ref={trailRef} className="cursor-trail" aria-hidden="true" />
       <div
         ref={curRef}
-        className={`cursor ${isHover ? 'is-hover' : ''} ${label ? 'is-label' : ''} ${
-          isDown ? 'is-down' : ''
-        }`}
+        className={`cursor ${visible ? 'is-visible' : ''} ${isHover ? 'is-hover' : ''} ${
+          label ? 'is-label' : ''
+        } ${isDown ? 'is-down' : ''}`}
         aria-hidden="true"
       >
+        <span className="cursor__ring" />
         <svg className="cursor__arrow" viewBox="0 0 32 32" width="32" height="32">
           <path
             d="M4 3 L27 15 L16.5 17.5 L12 28 Z"
@@ -120,7 +129,7 @@ export const CustomCursor: React.FC = () => {
             strokeLinejoin="round"
           />
         </svg>
-        <span className="cursor__label">{label}</span>
+        <span className="cursor__label">{label || (isHover ? 'Click' : '')}</span>
       </div>
     </>
   );
