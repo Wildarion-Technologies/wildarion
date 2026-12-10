@@ -36,15 +36,15 @@ jobs:
           npm ci
           npm run build
 
-      - name: Check out editorial-v2 preview
+      - name: Check out v2 preview
         id: checkout-v2
         continue-on-error: true
         uses: actions/checkout@v4
         with:
-          ref: editorial-v2
+          ref: v2
           path: site-v2
 
-      - name: Build editorial-v2 preview
+      - name: Build v2 preview
         if: steps.checkout-v2.outcome == 'success'
         working-directory: site-v2
         run: |

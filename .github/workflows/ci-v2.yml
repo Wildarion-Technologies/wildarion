@@ -1,8 +1,8 @@
-name: Build & Preview editorial-v2
+name: Build & Preview Branches
 
 on:
   push:
-    branches: [editorial-v2]
+    branches: [v1, v2]
   pull_request:
     branches: [main]
 
@@ -27,7 +27,7 @@ jobs:
       - run: npm run build
 
   trigger-pages:
-    if: github.ref == 'refs/heads/editorial-v2' && github.event_name == 'push'
+    if: github.ref == 'refs/heads/v2' && github.event_name == 'push'
     needs: build-branch
     runs-on: ubuntu-latest
     steps:
