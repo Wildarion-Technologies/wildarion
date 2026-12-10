@@ -998,20 +998,45 @@ html.is-sbar-drag * {
     padding-top: 6vh;
     font-size: 24vw;
   }
+  .hero__crew-pill {
+    top: calc(var(--nav-h) + 10px);
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    max-width: calc(100vw - 28px);
+    padding: 5px 12px;
+    gap: 6px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .hero__crew-pill span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .hero__meta--left {
     background: color-mix(in srgb, var(--bg) 88%, transparent);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     visibility: hidden;
     opacity: 0;
-    border-radius: 18px;
-    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 16px;
     bottom: 14px;
     left: 14px;
     right: 14px;
   }
+  .hero__meta--left .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    margin-bottom: 6px;
+  }
   .hero__title {
-    font-size: 30px;
+    font-size: 26px;
+  }
+  .hero__meta--left .hero__roles {
+    margin-top: 6px;
+    font-size: 14px;
   }
   .hero__meta--right,
   .hero__scroll {

@@ -105,6 +105,9 @@ export const HeroSection = React.forwardRef<HeroHandle>((_, ref) => {
     const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
     let lastShownIdx = -1;
 
+    const metaLeftEl = heroEl.querySelector('.hero__meta--left') as HTMLElement | null;
+    let cachedMetaLeftH = 150;
+
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = canvas.clientWidth;
@@ -112,6 +115,7 @@ export const HeroSection = React.forwardRef<HeroHandle>((_, ref) => {
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cachedMetaLeftH = metaLeftEl?.offsetHeight || 150;
     };
     resize();
 
@@ -123,18 +127,18 @@ export const HeroSection = React.forwardRef<HeroHandle>((_, ref) => {
     const drawPortrait = (
       img: HTMLImageElement,
       w: number,
-      h: number,
+      baseTargetH: number,
       alpha: number,
       offsetX: number,
       scaleMul: number,
-      tiltRad: number
+      tiltRad: number,
+      bottomY: number
     ) => {
       if (!img.complete || !img.naturalWidth || alpha <= 0.01) return;
       const imgAspect = img.naturalWidth / img.naturalHeight;
-      const targetH = Math.min(h * 0.84, w * 0.72) * scaleMul;
+      const targetH = baseTargetH * scaleMul;
       const targetW = targetH * imgAspect;
       const cx = w / 2 + offsetX + pointer.sx * 24;
-      const bottomY = h + 8;
       const cy = bottomY - targetH / 2 + pointer.sy * 12;
 
       ctx.save();
@@ -169,11 +173,25 @@ export const HeroSection = React.forwardRef<HeroHandle>((_, ref) => {
         setActiveMemberIdx(displayIdx);
       }
 
+      const isMobile = w <= 860;
+      const baseTargetH = isMobile ? Math.min(h * 0.58, w * 1.12) : Math.min(h * 0.84, w * 0.72);
+      let bottomY = h + 8;
+      if (isMobile) {
+        const cardTop = h - 14 - cachedMetaLeftH;
+        const targetBottomForCard = Math.min(
+          bottomY,
+          Math.max(baseTargetH + 108, cardTop + 26)
+        );
+        const rawReveal = Math.max(0, Math.min(1, (state.progress - 0.8) / 0.16));
+        const cardReveal = rawReveal * rawReveal * (3 - 2 * rawReveal);
+        bottomY = bottomY - (bottomY - targetBottomForCard) * cardReveal;
+      }
+
       const sway = Math.sin(idleTime * 1.4) * 0.014 + pointer.sx * 0.04;
       const breatheScale = 1 + Math.sin(idleTime * 1.1) * 0.012;
 
       if (frac < 0.02 || idxA === idxB) {
-        drawPortrait(loadedImgs[idxA], w, h, 1, 0, breatheScale, sway);
+        drawPortrait(loadedImgs[idxA], w, baseTargetH, 1, 0, breatheScale, sway, bottomY);
       } else {
         // Smooth kinetic turn-and-slide transition between consecutive team members
         const easeFrac = frac * frac * (3 - 2 * frac);
@@ -181,31 +199,35 @@ export const HeroSection = React.forwardRef<HeroHandle>((_, ref) => {
         drawPortrait(
           loadedImgs[idxA],
           w,
-          h,
+          baseTargetH,
           1 - easeFrac,
           -easeFrac * shift,
           breatheScale * (1 - easeFrac * 0.06),
-          sway - easeFrac * 0.06
+          sway - easeFrac * 0.06,
+          bottomY
         );
         drawPortrait(
           loadedImgs[idxB],
           w,
-          h,
+          baseTargetH,
           easeFrac,
           (1 - easeFrac) * shift,
           breatheScale * (0.94 + easeFrac * 0.06),
-          sway + (1 - easeFrac) * 0.06
+          sway + (1 - easeFrac) * 0.06,
+          bottomY
         );
       }
 
       // Soft bottom feather fade matching reference canvas
-      const fadeH = h * 0.06;
-      const grad = ctx.createLinearGradient(0, h - fadeH, 0, h);
-      grad.addColorStop(0, 'rgba(0,0,0,1)');
-      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      const fadeBottom = Math.min(h, bottomY);
+      const fadeH = isMobile ? Math.max(36, baseTargetH * 0.14) : h * 0.06;
+      const fadeTop = Math.max(0, fadeBottom - fadeH);
+      const grad = ctx.createLinearGradient(0, fadeTop, 0, fadeBottom);
+      grad.addColorStop(0, 'rgba(0,0,0,0)');
+      grad.addColorStop(1, 'rgba(0,0,0,1)');
       ctx.globalCompositeOperation = 'destination-out';
       ctx.fillStyle = grad;
-      ctx.fillRect(0, h - fadeH - 2, w, fadeH + 2);
+      ctx.fillRect(0, fadeTop, w, h - fadeTop);
       ctx.globalCompositeOperation = 'source-over';
     };
 
