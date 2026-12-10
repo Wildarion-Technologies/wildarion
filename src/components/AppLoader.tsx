@@ -14,6 +14,8 @@ export const AppLoader: React.FC<AppLoaderProps> = ({ ready, onComplete }) => {
   const [dismissed, setDismissed] = useState(false);
   const progressObj = useRef({ val: 0 });
   const leavingRef = useRef(false);
+  const onCompleteRef = useRef(onComplete);
+  onCompleteRef.current = onComplete;
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -33,8 +35,8 @@ export const AppLoader: React.FC<AppLoaderProps> = ({ ready, onComplete }) => {
       });
 
       gsap.to(progressObj.current, {
-        val: ready ? 100 : 84,
-        duration: ready ? 0.55 : 1.1,
+        val: 84,
+        duration: 1.1,
         ease: 'power2.out',
         onUpdate: () => {
           const v = progressObj.current.val;
@@ -45,17 +47,20 @@ export const AppLoader: React.FC<AppLoaderProps> = ({ ready, onComplete }) => {
     }, rootRef);
 
     return () => ctx.revert();
-  }, [ready]);
+  }, []);
 
   useEffect(() => {
     if (!ready || leavingRef.current) return;
-    leavingRef.current = true;
 
     const timer = window.setTimeout(() => {
+      if (leavingRef.current) return;
+      leavingRef.current = true;
+      gsap.killTweensOf(progressObj.current);
+
       const tl = gsap.timeline({
         onComplete: () => {
           setDismissed(true);
-          onComplete();
+          onCompleteRef.current();
         },
       });
 
@@ -93,7 +98,7 @@ export const AppLoader: React.FC<AppLoaderProps> = ({ ready, onComplete }) => {
     }, 320);
 
     return () => window.clearTimeout(timer);
-  }, [ready, onComplete]);
+  }, [ready]);
 
   if (dismissed) return null;
 
