@@ -25,6 +25,7 @@ const HERO_TEAM_FRAMES = [
   // { name: 'Kavusik', role: 'UI/UX & Strategy', src: './assets/images/hero-team/07-kavusik.png' },
   // { name: 'Sivvasubramaniyan', role: 'Motion & Creative Tech', src: './assets/images/hero-team/08-sivva.png' },
   { name: 'Sivamoorthy', role: 'Backend & APIs', src: './assets/images/hero-team/09-sivamoorthy.png' },
+  { name: 'Shyam Ganesh S', role: 'Senior Network Engineer', src: './assets/images/hero-team/10-shyam.png' },
 ];
 
 export const HeroSection = React.forwardRef<HeroHandle>((_, ref) => {
