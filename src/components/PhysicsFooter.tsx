@@ -34,7 +34,15 @@ export const PhysicsFooter: React.FC = () => {
   const boxRef = useRef<HTMLDivElement>(null);
   const elRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const [grabbing, setGrabbing] = useState(false);
-  const [touch] = useState(isTouchDevice);
+  const [touch, setTouch] = useState<boolean>(() => isTouchDevice());
+
+  useEffect(() => {
+    const syncTouch = () => setTouch(isTouchDevice());
+    syncTouch();
+    const coarseQuery = window.matchMedia('(hover: none) and (pointer: coarse)');
+    coarseQuery.addEventListener?.('change', syncTouch);
+    return () => coarseQuery.removeEventListener?.('change', syncTouch);
+  }, []);
 
   useEffect(() => {
     const box = boxRef.current;
@@ -52,6 +60,7 @@ export const PhysicsFooter: React.FC = () => {
     const timers: number[] = [];
     let dropped = false;
 
+    let lastBoxH = box.clientHeight;
     const buildWalls = () => {
       const w = box.clientWidth;
       const h = box.clientHeight;
@@ -63,6 +72,24 @@ export const PhysicsFooter: React.FC = () => {
         Bodies.rectangle(w / 2, -1800, w * 3, 400, { isStatic: true }),
       ];
       Composite.add(engine.world, walls);
+
+      bodies.forEach((item) => {
+        item.w = item.el.offsetWidth || item.w;
+        item.h = item.el.offsetHeight || item.h;
+        const padX = Math.min(item.w / 2 + 8, w / 2);
+        const padY = Math.min(item.h / 2 + 8, h / 2);
+        const clampedX = Math.max(padX, Math.min(w - padX, item.body.position.x));
+        const clampedY = Math.min(h - padY, item.body.position.y);
+        if (clampedX !== item.body.position.x || clampedY !== item.body.position.y) {
+          Body.setPosition(item.body, { x: clampedX, y: clampedY });
+          Body.setVelocity(item.body, { x: 0, y: 0 });
+        }
+      });
+
+      if (h !== lastBoxH) {
+        lastBoxH = h;
+        ScrollTrigger.refresh();
+      }
     };
 
     const spawnPoint = (w: number, h: number) => {
@@ -178,13 +205,24 @@ export const PhysicsFooter: React.FC = () => {
 
     gsap.ticker.add(tick);
     window.addEventListener('resize', buildWalls);
+    const ro =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => buildWalls())
+        : null;
+    ro?.observe(box);
 
     return () => {
+      ro?.disconnect();
       gsap.ticker.remove(tick);
       timers.forEach((t) => window.clearTimeout(t));
       trigger.kill();
       window.removeEventListener('resize', buildWalls);
       if (touch) box.removeEventListener('click', shakeAll);
+      elRefs.current.forEach((el) => {
+        if (!el) return;
+        el.style.opacity = '';
+        el.style.transform = '';
+      });
       Composite.clear(engine.world, false);
       Engine.clear(engine);
     };

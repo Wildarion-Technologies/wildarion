@@ -77,9 +77,10 @@ export const HeroSection = React.forwardRef<HeroHandle>((_, ref) => {
             duration: 0.8,
             stagger: 0.06,
             ease: 'power3.out',
+            clearProps: 'transform,opacity',
           },
           0.45
-        ).from('.hero__scroll', { opacity: 0, duration: 0.6 }, 0.9);
+        ).from('.hero__scroll', { opacity: 0, duration: 0.6, clearProps: 'opacity' }, 0.9);
       }
       return tl;
     },
@@ -108,6 +109,12 @@ export const HeroSection = React.forwardRef<HeroHandle>((_, ref) => {
     const metaLeftEl = heroEl.querySelector('.hero__meta--left') as HTMLElement | null;
     let cachedMetaLeftH = 150;
 
+    const updateMetaLeftHeight = () => {
+      if (metaLeftEl && metaLeftEl.offsetHeight > 0) {
+        cachedMetaLeftH = metaLeftEl.offsetHeight;
+      }
+    };
+
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = canvas.clientWidth;
@@ -115,11 +122,24 @@ export const HeroSection = React.forwardRef<HeroHandle>((_, ref) => {
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cachedMetaLeftH = metaLeftEl?.offsetHeight || 150;
+      updateMetaLeftHeight();
     };
     resize();
 
+    let fontsCancelled = false;
+    document.fonts?.ready.then(() => {
+      if (!fontsCancelled) updateMetaLeftHeight();
+    });
+
+    const ro =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => resize())
+        : null;
+    ro?.observe(heroEl);
+    if (metaLeftEl) ro?.observe(metaLeftEl);
+
     const onPointerMove = (e: MouseEvent) => {
+      if (isTouchDevice()) return;
       pointer.x = e.clientX / window.innerWidth - 0.5;
       pointer.y = e.clientY / window.innerHeight - 0.5;
     };
@@ -233,9 +253,7 @@ export const HeroSection = React.forwardRef<HeroHandle>((_, ref) => {
 
     gsap.ticker.add(renderFrame);
     window.addEventListener('resize', resize);
-    if (!isTouchDevice()) {
-      window.addEventListener('mousemove', onPointerMove);
-    }
+    window.addEventListener('mousemove', onPointerMove);
 
     // Role rotator
     const roleEls = roleElsRef.current.filter(Boolean) as HTMLElement[];
@@ -286,58 +304,74 @@ export const HeroSection = React.forwardRef<HeroHandle>((_, ref) => {
           );
         },
       });
-
-      const isMobile = window.matchMedia('(max-width: 860px)').matches;
-      const scrollTl = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: {
-          trigger: heroEl,
-          start: 'top top',
-          end: '+=320%',
-          pin: true,
-          scrub: 0.8,
-          anticipatePin: 1,
-        },
-      });
-
-      scrollTl
-        .to(state, { progress: 1, duration: 1 }, 0)
-        .to('.hero__bigname .l1', { xPercent: -18, duration: 1 }, 0)
-        .to('.hero__bigname .l2', { xPercent: 18, duration: 1 }, 0)
-        .to('.hero-tape-a', { yPercent: -240, rotate: -11, duration: 1 }, 0)
-        .to('.hero-tape-b', { yPercent: 150, rotate: 9, duration: 1 }, 0);
-
-      if (isMobile) {
-        gsap.set('.hero__meta--left', { autoAlpha: 0, y: 60 });
-        scrollTl.to(
-          '.hero__meta--left',
-          { autoAlpha: 1, y: 0, duration: 0.1, ease: 'power2.out' },
-          0.86
-        );
-      } else {
-        scrollTl.to('.hero__meta, .hero__scroll', { opacity: 0, y: -40, duration: 0.12 }, 0.02);
-      }
-
-      scrollTl
-        .fromTo(
-          '.hero__over .ow > span',
-          { yPercent: 140 },
-          { yPercent: 0, duration: 0.14, stagger: 0.07, ease: 'power2.out' },
-          0.3
-        )
-        .to(
-          '.hero__over .ow > span',
-          { yPercent: -140, duration: 0.12, stagger: 0.05, ease: 'power2.in' },
-          0.7
-        )
-        .to('.hero__bigname', { scale: 1.15, opacity: 0.08, duration: 0.2 }, 0.8);
     }, heroEl);
 
+    const mm = gsap.matchMedia();
+    mm.add(
+      {
+        isMobile: '(max-width: 860px)',
+        isDesktop: '(min-width: 861px)',
+      },
+      (context) => {
+        const isMobile = !!context.conditions?.isMobile;
+        state.progress = 0;
+
+        const scrollTl = gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: {
+            trigger: heroEl,
+            start: 'top top',
+            end: '+=320%',
+            pin: true,
+            scrub: 0.8,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        scrollTl
+          .to(state, { progress: 1, duration: 1 }, 0)
+          .to('.hero__bigname .l1', { xPercent: -18, duration: 1 }, 0)
+          .to('.hero__bigname .l2', { xPercent: 18, duration: 1 }, 0)
+          .to('.hero-tape-a', { yPercent: -240, rotate: -11, duration: 1 }, 0)
+          .to('.hero-tape-b', { yPercent: 150, rotate: 9, duration: 1 }, 0);
+
+        if (isMobile) {
+          gsap.set('.hero__meta--left', { autoAlpha: 0, y: 60 });
+          scrollTl.to(
+            '.hero__meta--left',
+            { autoAlpha: 1, y: 0, duration: 0.1, ease: 'power2.out' },
+            0.86
+          );
+        } else {
+          scrollTl.to('.hero__meta, .hero__scroll', { opacity: 0, y: -40, duration: 0.12 }, 0.02);
+        }
+
+        scrollTl
+          .fromTo(
+            '.hero__over .ow > span',
+            { yPercent: 140 },
+            { yPercent: 0, duration: 0.14, stagger: 0.07, ease: 'power2.out' },
+            0.3
+          )
+          .to(
+            '.hero__over .ow > span',
+            { yPercent: -140, duration: 0.12, stagger: 0.05, ease: 'power2.in' },
+            0.7
+          )
+          .to('.hero__bigname', { scale: 1.15, opacity: 0.08, duration: 0.2 }, 0.8);
+      },
+      heroEl
+    );
+
     return () => {
+      fontsCancelled = true;
+      ro?.disconnect();
       gsap.ticker.remove(renderFrame);
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onPointerMove);
       if (roleInterval) window.clearInterval(roleInterval);
+      mm.revert();
       gsCtx.revert();
     };
   }, []);

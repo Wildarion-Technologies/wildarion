@@ -766,14 +766,31 @@ html.is-sbar-drag * {
   }
 }
 
+@media (width <= 380px) {
+  .nav__logo {
+    font-size: 20px;
+    gap: 7px;
+  }
+  .nav__logo img {
+    width: 24px;
+    height: 24px;
+  }
+  .nav__cta {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+}
+
 /* ── Hero Section ────────────────────────────────────────────── */
 .hero {
   height: 100vh;
+  height: 100dvh;
   position: relative;
 }
 
 .hero__stage {
   height: 100vh;
+  height: 100dvh;
   position: relative;
   overflow: hidden;
 }
@@ -1410,6 +1427,7 @@ html.is-sbar-drag * {
   perspective: 900px;
   perspective-origin: 50%;
   height: 100vh;
+  height: 100dvh;
   position: relative;
   overflow: hidden;
   background: var(--bg);
@@ -1716,6 +1734,12 @@ html.is-sbar-drag * {
   }
 }
 
+@media (width <= 520px) {
+  .vf-result__meta {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ── Contact Section ─────────────────────────────────────────── */
 .contact {
   padding: 20vh var(--pad) 12vh;
@@ -1777,12 +1801,14 @@ html.is-sbar-drag * {
 .contact__qr {
   margin-top: 24px;
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 18px;
   padding: 14px 18px;
   border-radius: 20px;
   background: var(--bg-2);
   border: 1px solid var(--line);
+  max-width: 100%;
 }
 
 .contact__qr img {
@@ -2230,6 +2256,7 @@ html.is-sbar-drag * {
   z-index: 2;
   width: min(1180px, 100%);
   max-height: calc(100vh - var(--nav-h));
+  max-height: calc(100dvh - var(--nav-h));
   background: var(--bg);
   color: var(--fg);
   scrollbar-width: none;
@@ -2407,6 +2434,7 @@ html.pm-open {
     grid-template-columns: 1fr;
     gap: 16px;
     max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
     padding: 14px;
   }
   .pm__info {

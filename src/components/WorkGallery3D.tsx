@@ -146,6 +146,7 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ onSelectProject })
     const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
 
     const onMouseMove = (e: MouseEvent) => {
+      if (isTouchDevice()) return;
       pointer.x = e.clientX / window.innerWidth - 0.5;
       pointer.y = e.clientY / window.innerHeight - 0.5;
     };
@@ -205,9 +206,7 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ onSelectProject })
     io.observe(root);
 
     gsap.ticker.add(tick);
-    if (!isTouchDevice()) {
-      window.addEventListener('mousemove', onMouseMove);
-    }
+    window.addEventListener('mousemove', onMouseMove);
 
     return () => {
       io.disconnect();
