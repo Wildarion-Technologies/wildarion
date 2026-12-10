@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#ffffff" />
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="#0d0d0d" stroke-opacity="0.12" stroke-width="1.5" />
+  <!-- Geometric WA monogram matching Wildarion logo -->
+  <path
+    d="M11 20 H17 L22.2 38.5 L27.5 20 H32.2 L35 30 L32.2 35.5 L29.6 26.5 L23.5 44 H19.5 L11 20 Z"
+    fill="#0d0d0d"
+  />
+  <path
+    d="M42.5 16.5 L45 16.5 L27 47.5 L24.5 47.5 Z"
+    fill="#0d0d0d"
+  />
+  <path
+    d="M39.5 24 L42.5 24 L51 44 H45.8 L39.5 29.2 Z"
+    fill="#0d0d0d"
+  />
+  <!-- Orange-red starburst dot -->
+  <polygon
+    points="54,39 55.1,41.3 57.6,40.5 56.6,42.8 58.8,44.2 56.3,44.9 56.8,47.4 54.6,46.2 53,48.2 52.7,45.6 50.2,45.8 51.9,43.8 50.3,41.7 52.8,41.8"
+    fill="#ff2d20"
+  />
+</svg>

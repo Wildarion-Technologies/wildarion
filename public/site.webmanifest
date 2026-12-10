@@ -1,0 +1,22 @@
+{
+  "name": "Wildarion Technologies — AI, Software & Digital Studio",
+  "short_name": "Wildarion.",
+  "description": "Wildarion Technologies (by Qyntex Technologies, UDYAM-TN-30-0118079) — AI systems, computer vision, mobile apps, and full-stack web engineering from Vellore, Tamil Nadu, India.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f2ee",
+  "theme_color": "#f4f2ee",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/images/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
