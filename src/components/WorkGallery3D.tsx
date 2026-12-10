@@ -79,6 +79,61 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ onSelectProject })
   }, [filteredProjects, filter]);
 
   const flowRef = useRef(0);
+  const slotsLengthRef = useRef(slots.length);
+  slotsLengthRef.current = slots.length;
+
+  const getInitialFlow = (count: number) => {
+    const stage = stageRef.current;
+    const small = stage ? stage.clientWidth < 760 : false;
+    const spacing = small ? 300 : 420;
+    const front = small ? 220 : 320;
+    const back = small ? 2000 : 2800;
+    return count * spacing + back + front - front - (small ? 500 : 650);
+  };
+
+  // Keep the ScrollTrigger pin stable across filter changes so #work never overlaps #verify
+  useEffect(() => {
+    const root = rootRef.current;
+    const stage = stageRef.current;
+    if (!root || !stage) return;
+
+    let prevProgress = 0;
+    const gsCtx = gsap.context(() => {
+      ScrollTrigger.create({
+        trigger: root,
+        start: 'top top',
+        end: () => `+=${Math.round(window.innerHeight * 2.4)}`,
+        pin: stage,
+        pinSpacing: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onEnter: () => {
+          flowRef.current = getInitialFlow(slotsLengthRef.current);
+        },
+        onUpdate: (self) => {
+          const dp = self.progress - prevProgress;
+          prevProgress = self.progress;
+          flowRef.current += dp * 8600;
+        },
+      });
+
+      gsap.from('.work__ui', {
+        y: 40,
+        opacity: 0,
+        duration: 0.9,
+        ease: 'expo.out',
+        scrollTrigger: {
+          trigger: root,
+          start: 'top 65%',
+          once: true,
+        },
+      });
+    }, root);
+
+    return () => {
+      gsCtx.revert();
+    };
+  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -86,16 +141,7 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ onSelectProject })
     const world = worldRef.current;
     if (!root || !stage || !world) return;
 
-    const getInitialFlow = () => {
-      const small = stage.clientWidth < 760;
-      const spacing = small ? 300 : 420;
-      const front = small ? 220 : 320;
-      const back = small ? 2000 : 2800;
-      return slots.length * spacing + back + front - front - (small ? 500 : 650);
-    };
-
-    flowRef.current = getInitialFlow();
-    let prevProgress = 0;
+    flowRef.current = getInitialFlow(slots.length);
     let isVisible = false;
     const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
 
@@ -150,35 +196,6 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ onSelectProject })
       });
     };
 
-    const gsCtx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: root,
-        start: 'top top',
-        end: '+=240%',
-        pin: stage,
-        onEnter: () => {
-          flowRef.current = getInitialFlow();
-        },
-        onUpdate: (self) => {
-          const dp = self.progress - prevProgress;
-          prevProgress = self.progress;
-          flowRef.current += dp * 8600;
-        },
-      });
-
-      gsap.from('.work__ui', {
-        y: 40,
-        opacity: 0,
-        duration: 0.9,
-        ease: 'expo.out',
-        scrollTrigger: {
-          trigger: root,
-          start: 'top 65%',
-          once: true,
-        },
-      });
-    }, root);
-
     const io = new IntersectionObserver(
       ([entry]) => {
         isVisible = entry.isIntersecting;
@@ -193,7 +210,6 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ onSelectProject })
     }
 
     return () => {
-      gsCtx.revert();
       io.disconnect();
       gsap.ticker.remove(tick);
       window.removeEventListener('mousemove', onMouseMove);

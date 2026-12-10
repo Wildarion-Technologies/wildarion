@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CAREER_OPENINGS, getWhatsAppUrl, TEAM_MEMBERS } from '../data/wildarion';
 import { animateSplitHeading } from '../utils/scroll';
 
@@ -42,7 +43,12 @@ export const TeamAndCareersSection: React.FC = () => {
       });
     }, root);
 
-    return () => ctx.revert();
+    const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+
+    return () => {
+      cancelAnimationFrame(raf);
+      ctx.revert();
+    };
   }, [tab]);
 
   return (

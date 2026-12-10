@@ -1377,6 +1377,8 @@ html.is-sbar-drag * {
 /* ── 3D Work Corridor ────────────────────────────────────────── */
 .work {
   position: relative;
+  z-index: 1;
+  background: var(--bg);
 }
 
 .work__stage {
@@ -1385,6 +1387,7 @@ html.is-sbar-drag * {
   height: 100vh;
   position: relative;
   overflow: hidden;
+  background: var(--bg);
 }
 
 .work__title {
@@ -1561,6 +1564,9 @@ html.is-sbar-drag * {
 
 /* ── Verify & FAQ Band ───────────────────────────────────────── */
 .verify-faq {
+  position: relative;
+  z-index: 2;
+  background: var(--bg);
   padding: 12vh var(--pad) 4vh;
   display: grid;
   grid-template-columns: 1fr 1fr;

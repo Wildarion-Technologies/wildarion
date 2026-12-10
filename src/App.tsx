@@ -41,8 +41,12 @@ export const App: React.FC = () => {
     };
     waitReady();
 
+    const onWinLoad = () => ScrollTrigger.refresh();
+    window.addEventListener('load', onWinLoad);
+
     return () => {
       active = false;
+      window.removeEventListener('load', onWinLoad);
     };
   }, []);
 

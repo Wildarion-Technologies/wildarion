@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { findCertificateById, InternCertificate } from '../data/certificates';
 import { CONTACT_INFO, FAQ_ITEMS, getWhatsAppUrl } from '../data/wildarion';
 
@@ -26,6 +27,11 @@ export const VerifyAndFaqSection: React.FC = () => {
       }
     }
   }, []);
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(raf);
+  }, [openFaq, result, notFound]);
 
   const handleVerify = (e: React.FormEvent) => {
     e.preventDefault();
