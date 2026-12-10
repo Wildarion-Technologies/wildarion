@@ -5,7 +5,7 @@ import { scrollToTarget } from '../utils/scroll';
 
 const STATS = [
   { count: 27, label: 'Shipped Projects & Apps' },
-  { count: 9, label: 'Engineers & Designers' },
+  { count: 10, label: 'Engineers & Designers' },
   { count: 7, label: 'AI & R&D Initiatives' },
 ];
 
@@ -85,7 +85,7 @@ export const AboutSection: React.FC = () => {
           </p>
           <p>
             Headquartered in Velapadi, Vellore, Tamil Nadu, India and registered as a Government of
-            India MSME Micro Enterprise ({CONTACT_INFO.udyamNumber}), our 9-member leadership and
+            India MSME Micro Enterprise ({CONTACT_INFO.udyamNumber}), our 10-member leadership and
             engineering crew collaborates seamlessly with startups and enterprises worldwide.
           </p>
 

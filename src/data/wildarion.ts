@@ -613,6 +613,15 @@ export const TEAM_MEMBERS: WildarionTeamMember[] = [
     focus: 'Backend & APIs',
     tags: ['PostgreSQL', 'REST', 'Systems'],
   },
+  {
+    id: 'member-10',
+    name: 'Shyam Ganesh S',
+    role: 'Network Engineer',
+    image: './assets/images/team/member-10.jpg',
+    bio: 'Designs, secures, and maintains reliable network infrastructure, cloud connectivity, and enterprise routing systems across Wildarion deployments.',
+    focus: 'Network Engineering',
+    tags: ['Networking', 'Infrastructure', 'Security'],
+  },
 ];
 
 export const CAREER_OPENINGS: CareerOpening[] = [
