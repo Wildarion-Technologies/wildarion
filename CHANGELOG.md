@@ -13,6 +13,32 @@
 
 ---
 
+## Release `v2.0.1` — Mobile Portrait, Live-Resize & Preloader Fixes (`v2` branch)
+**Date**: 2026-12-10
+
+### Summary of Changes
+- **Mobile Hero Portrait Clearance (`HeroSection.tsx`, `editorial.css`)**:
+  - Scaled mobile (`<= 860px`) portraits with `Math.min(h * 0.58, w * 1.12)` and smoothly raised `bottomY` during `state.progress` `0.8 → 0.96` so the final portrait's face clears the top of `.hero__meta--left`.
+  - Fixed the `destination-out` bottom feather gradient (`fadeTop` → `fadeBottom`) and cleared below `fadeBottom` so the hoodie does not peek beneath the card.
+  - Centered `.hero__crew-pill` and compacted `.hero__meta--left` typography on mobile (`<= 860px`).
+- **Live Viewport Resize & Orientation Responsiveness (`HeroSection.tsx`, `CustomScrollbar.tsx`, `PhysicsFooter.tsx`, `WorkGallery3D.tsx`, `App.tsx`, `editorial.css`)**:
+  - Switched the hero `ScrollTrigger` timeline to `gsap.matchMedia()` (`(max-width: 860px)` vs `(min-width: 861px)` with `invalidateOnRefresh: true`) so crossing `860px` automatically reverts inline GSAP styles and rebuilds the matching timeline.
+  - Added `ResizeObserver` tracking across `HeroSection.tsx`, `CustomScrollbar.tsx`, and `PhysicsFooter.tsx`, `document.fonts?.ready` height sync for `.hero__meta--left`, and `orientationchange` `ScrollTrigger.refresh()` in `App.tsx`.
+  - Added dynamic `(hover: none) and (pointer: coarse)` `matchMedia` listeners in `CustomScrollbar.tsx` and `PhysicsFooter.tsx` and moved `!isTouchDevice()` guards inside `mousemove` handlers (`HeroSection.tsx`, `WorkGallery3D.tsx`, `App.tsx`).
+  - Clamped Matter.js physics bodies and refreshed element bounds inside `PhysicsFooter.tsx` `buildWalls()` on container resize.
+  - Added `100dvh` alongside `100vh` for `.hero`, `.hero__stage`, `.work__stage`, and `.pm__panel`, plus narrow-screen adjustments (`<= 520px`, `<= 380px`) in `editorial.css`.
+- **Single Smooth Preloader & Hero Entrance (`AppLoader.tsx`, `App.tsx`)**:
+  - Changed the preloader intro `useEffect` in `AppLoader.tsx` to run once on mount (`[]`) instead of replaying when `ready` changes, and guarded the exit timer/tweens cleanly.
+  - Synced `heroRef.current?.playIntro()` and the `.nav > *` entrance via `onRevealStart` right as `.loader__col` begins lifting so the hero and navbar animate in once instead of revealing twice.
+
+### Commit Log (`v2` after `v2.0.0`)
+- `e24f1e8` · `2026-12-10 20:58:42 +0530` · `kaushalboii` — `fix: start hero intro as loader curtain opens so hero never reveals twice`
+- `fe3c45a` · `2026-12-10 20:55:00 +0530` · `kaushalboii` — `fix: prevent preloader intro from replaying when fonts become ready`
+- `f12d3b3` · `2026-12-10 20:51:56 +0530` · `kaushalboii` — `fix: make hero, physics footer, and UI responsive on live resize`
+- `7bbc916` · `2026-12-10 20:40:49 +0530` · `kaushalboii` — `fix: keep mobile hero portrait face visible above meta card`
+
+---
+
 ## Release `v2.0.0` — Editorial v2 (`v2` branch)
 **Date**: 2026-12-10
 
