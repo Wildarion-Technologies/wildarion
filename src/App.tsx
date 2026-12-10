@@ -52,6 +52,24 @@ export const App: React.FC = () => {
     };
   }, []);
 
+  const handleRevealStart = useCallback(() => {
+    const intro = heroRef.current?.playIntro();
+    const tl = gsap.timeline();
+    if (intro) tl.add(intro);
+    tl.from(
+      '.nav > *',
+      {
+        y: -26,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.07,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      },
+      '<0.1'
+    );
+  }, []);
+
   const handleLoaderComplete = useCallback(() => {
     const lenis = initSmoothScroll();
     ScrollTrigger.refresh();
@@ -74,16 +92,7 @@ export const App: React.FC = () => {
       });
     });
 
-    const intro = heroRef.current?.playIntro();
-    const tl = gsap.timeline();
-    if (intro) tl.add(intro);
-    tl.from(
-      '.nav > *',
-      { y: -26, opacity: 0, duration: 0.75, stagger: 0.07, ease: 'power3.out' },
-      '<0.1'
-    ).add(() => {
-      lenis?.start();
-    });
+    lenis?.start();
   }, []);
 
   const handleSelectProject = useCallback(
@@ -97,7 +106,11 @@ export const App: React.FC = () => {
 
   return (
     <ErrorBoundary>
-      <AppLoader ready={fontsReady} onComplete={handleLoaderComplete} />
+      <AppLoader
+        ready={fontsReady}
+        onRevealStart={handleRevealStart}
+        onComplete={handleLoaderComplete}
+      />
       <CustomCursor />
       <CustomScrollbar />
       <SiteNav />

@@ -3,10 +3,11 @@ import gsap from 'gsap';
 
 interface AppLoaderProps {
   ready: boolean;
+  onRevealStart?: () => void;
   onComplete: () => void;
 }
 
-export const AppLoader: React.FC<AppLoaderProps> = ({ ready, onComplete }) => {
+export const AppLoader: React.FC<AppLoaderProps> = ({ ready, onRevealStart, onComplete }) => {
   const rootRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const [pct, setPct] = useState(0);
@@ -14,6 +15,8 @@ export const AppLoader: React.FC<AppLoaderProps> = ({ ready, onComplete }) => {
   const [dismissed, setDismissed] = useState(false);
   const progressObj = useRef({ val: 0 });
   const leavingRef = useRef(false);
+  const onRevealStartRef = useRef(onRevealStart);
+  onRevealStartRef.current = onRevealStart;
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
 
@@ -84,7 +87,10 @@ export const AppLoader: React.FC<AppLoaderProps> = ({ ready, onComplete }) => {
           },
           '+=0.08'
         )
-        .set(rootRef.current, { backgroundColor: 'transparent' })
+        .set(rootRef.current, { backgroundColor: 'transparent' }, '-=0.12')
+        .add(() => {
+          onRevealStartRef.current?.();
+        }, '<')
         .to(
           '.loader__col',
           {
@@ -93,7 +99,7 @@ export const AppLoader: React.FC<AppLoaderProps> = ({ ready, onComplete }) => {
             stagger: 0.07,
             ease: 'expo.inOut',
           },
-          '-=0.12'
+          '<'
         );
     }, 320);
 
