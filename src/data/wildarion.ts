@@ -750,6 +750,7 @@ export const CONTACT_INFO = {
   enterpriseCategory: 'Micro Enterprise · Services (B2B IT & Software)',
   address: 'No. 18, Varriyar Street, Indra Nagar, Poonthotham, Velapadi, Vellore, Tamil Nadu — 632001',
   email: 'wildarion.team@gmail.com',
+  calendly: 'https://calendly.com/wildarion-team',
   whatsapp: WHATSAPP_DISPLAY,
   whatsappNumber: WHATSAPP_NUMBER,
   qrImage: './assets/images/location-qr.png',

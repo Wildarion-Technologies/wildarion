@@ -321,12 +321,25 @@ export const ProcessAndContact: React.FC = () => {
                     className="label"
                     style={{ color: 'var(--txt-3)', display: 'block', marginBottom: '4px' }}
                   >
-                    Email
+                    Email / Calendly
                   </span>
-                  <a className="lnk" href={`mailto:${CONTACT_INFO.email}`} data-verbe="Email us">
-                    {CONTACT_INFO.email}
-                    <ArrowRightIcon />
-                  </a>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '18px', alignItems: 'center' }}>
+                    <a className="lnk" href={`mailto:${CONTACT_INFO.email}`} data-verbe="Email us">
+                      {CONTACT_INFO.email}
+                      <ArrowRightIcon />
+                    </a>
+                    <a
+                      className="lnk"
+                      href={CONTACT_INFO.calendly}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-verbe="Book call"
+                      style={{ color: 'var(--papaye)' }}
+                    >
+                      Schedule via Calendly
+                      <ArrowRightIcon />
+                    </a>
+                  </div>
                 </div>
 
                 <div>
