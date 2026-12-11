@@ -114,7 +114,7 @@ export const AboutSection: React.FC = () => {
                     <span className="sc__plus" aria-hidden="true">
                       +
                     </span>
-                    <CountUp target={27} />
+                    <CountUp target={29} />
                   </span>
                   <span className="sc__l label">Projects &amp; apps shipped</span>
                 </dd>

@@ -314,6 +314,32 @@ export const PROJECTS: WildarionProject[] = [
     discipline: 'cloud',
   },
   {
+    id: 'yaa-mohaideen-biriyani',
+    name: 'Yaa Mohaideen Biriyani',
+    category: 'QR 3D Menu & Ordering',
+    group: 'live',
+    status: 'Live Website',
+    overview:
+      'Heritage dining web experience in Vellore featuring an interactive QR 3D table menu, catering showcase, and instant ordering.',
+    image: './assets/images/projects/showcase/yaa-mohaideen-biriyani.jpg',
+    url: 'https://sarveshmsm15.github.io/yaa-mohaideen-biriyani/',
+    location: 'Vellore · 3D Dining Web',
+    discipline: 'brand',
+  },
+  {
+    id: 'strydo-redesign',
+    name: 'Strydo Technologies Redesign',
+    category: 'EdTech & IEEE Projects Platform',
+    group: 'live',
+    status: 'Live Website',
+    overview:
+      'Complete digital redesign for ISO 9001:2015 certified Strydo Technologies — showcasing IEEE academic projects, internships, and placement programs across Vellore & Tirupati.',
+    image: './assets/images/projects/showcase/strydo-redesign.jpg',
+    url: 'https://sarveshmsm15.github.io/strydo-every-redesign/',
+    location: 'Vellore & Tirupati · EdTech',
+    discipline: 'web',
+  },
+  {
     id: 'pandiyas-heritage',
     name: 'Pandiyas Heritage',
     category: 'Chettinad Dining & 3D Menu',
@@ -554,6 +580,14 @@ export const TEAM_MEMBERS: WildarionTeamMember[] = [
     image: './assets/images/team/member-09.jpg',
     bio: 'Architects high-performance native iOS applications using Swift, SwiftUI, and CoreData — delivering fluid 120 FPS Apple ecosystem experiences.',
     focus: 'Senior iOS · Swift & SwiftUI',
+  },
+  {
+    id: 'shyam-ganesh',
+    name: 'Shyam Ganesh.S',
+    role: 'Network Engineer',
+    image: './assets/images/team/member-10.jpg',
+    bio: 'Designs, secures, and maintains resilient network infrastructure, server routing, and low-latency connectivity across Wildarion’s cloud and on-premise deployments.',
+    focus: 'Network Engineering · Infrastructure',
   },
   {
     id: 'member-04',
