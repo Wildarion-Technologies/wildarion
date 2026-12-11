@@ -629,14 +629,6 @@ export const TEAM_MEMBERS: WildarionTeamMember[] = [
     bio: 'Develops core software services, database integrations, and performance optimizations across client and internal platforms.',
     focus: 'Backend · APIs & Databases',
   },
-  {
-    id: 'member-10',
-    name: 'Shyam Ganesh S',
-    role: 'Senior Network Engineer',
-    image: './assets/images/team/member-10.jpg',
-    bio: 'Architects, secures, and maintains high-reliability network infrastructure, cloud connectivity, and enterprise routing systems across Wildarion deployments.',
-    focus: 'Senior Network · Infrastructure & Security',
-  },
 ];
 
 export const PROCESS_STEPS = [
