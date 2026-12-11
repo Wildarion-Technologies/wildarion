@@ -6,6 +6,7 @@ import { useLiveClock } from './Navbar';
 
 export const ProcessAndContact: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [contactMode, setContactMode] = useState<'whatsapp' | 'email' | 'calendly'>('whatsapp');
   const [submitted, setSubmitted] = useState(false);
   const [lastWaUrl, setLastWaUrl] = useState('');
   const [formError, setFormError] = useState('');
@@ -49,6 +50,28 @@ export const ProcessAndContact: React.FC = () => {
     }
     if (details.length < 5) {
       setFormError('Please share a brief summary of your project.');
+      return;
+    }
+
+    if (contactMode === 'email') {
+      const subject = `Project Inquiry from ${name} — Wildarion Technologies`;
+      const body = [
+        `Name: ${name}`,
+        `Email: ${email}`,
+        phone ? `Phone: ${phone}` : null,
+        ``,
+        `Project Details:`,
+        details,
+      ]
+        .filter((v) => v !== null)
+        .join('\n');
+      const mailtoUrl = `mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(
+        subject
+      )}&body=${encodeURIComponent(body)}`;
+      setLastSubmitAt(now);
+      setLastWaUrl(mailtoUrl);
+      setSubmitted(true);
+      window.location.href = mailtoUrl;
       return;
     }
 
@@ -321,25 +344,32 @@ export const ProcessAndContact: React.FC = () => {
                     className="label"
                     style={{ color: 'var(--txt-3)', display: 'block', marginBottom: '4px' }}
                   >
-                    Email / Calendly
+                    Email
                   </span>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '18px', alignItems: 'center' }}>
-                    <a className="lnk" href={`mailto:${CONTACT_INFO.email}`} data-verbe="Email us">
-                      {CONTACT_INFO.email}
-                      <ArrowRightIcon />
-                    </a>
-                    <a
-                      className="lnk"
-                      href={CONTACT_INFO.calendly}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-verbe="Book call"
-                      style={{ color: 'var(--papaye)' }}
-                    >
-                      Schedule via Calendly
-                      <ArrowRightIcon />
-                    </a>
-                  </div>
+                  <a className="lnk" href={`mailto:${CONTACT_INFO.email}`} data-verbe="Email us">
+                    {CONTACT_INFO.email}
+                    <ArrowRightIcon />
+                  </a>
+                </div>
+
+                <div>
+                  <span
+                    className="label"
+                    style={{ color: 'var(--txt-3)', display: 'block', marginBottom: '4px' }}
+                  >
+                    Calendly · Discovery Call
+                  </span>
+                  <a
+                    className="lnk"
+                    href={CONTACT_INFO.calendly}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-verbe="Book call"
+                    style={{ color: 'var(--papaye)' }}
+                  >
+                    Schedule a 30-min call on Calendly
+                    <ArrowRightIcon />
+                  </a>
                 </div>
 
                 <div>
@@ -354,7 +384,7 @@ export const ProcessAndContact: React.FC = () => {
               </div>
             </div>
 
-            {/* Form -> Sends directly to WhatsApp 94459 30434 */}
+            {/* Form / Email / Calendly Switcher in Bitwip Theme */}
             <div
               style={{
                 padding: 'clamp(24px, 3.5vw, 40px)',
@@ -363,22 +393,127 @@ export const ProcessAndContact: React.FC = () => {
                 border: '1px solid var(--line)',
               }}
             >
-              {submitted ? (
-                <div style={{ display: 'grid', gap: '16px' }}>
-                  <p className="label" style={{ color: 'var(--vert)' }}>
-                    ✓ Ready in WhatsApp (+91 94459 30434)
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: '8px',
+                  marginBottom: '22px',
+                }}
+                role="tablist"
+                aria-label="Contact channel"
+              >
+                {[
+                  { id: 'whatsapp', label: 'WhatsApp' },
+                  { id: 'email', label: 'Email' },
+                  { id: 'calendly', label: 'Calendly Call' },
+                ].map((tab) => {
+                  const active = contactMode === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => {
+                        setContactMode(tab.id as 'whatsapp' | 'email' | 'calendly');
+                        setSubmitted(false);
+                        setFormError('');
+                      }}
+                      style={{
+                        padding: '8px 16px',
+                        borderRadius: 'var(--pill)',
+                        fontSize: '0.8125rem',
+                        fontWeight: 700,
+                        background: active ? 'var(--papaye)' : 'transparent',
+                        color: active ? 'var(--encre)' : 'var(--txt-2)',
+                        border: active ? '1px solid var(--papaye)' : '1px solid var(--line-2)',
+                        transition: 'all 0.25s var(--ease)',
+                      }}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {contactMode === 'calendly' ? (
+                <div style={{ display: 'grid', gap: '18px' }}>
+                  <p className="label" style={{ color: 'var(--papaye)' }}>
+                    Calendly · 30-Minute Discovery Session
                   </p>
                   <h3 style={{ fontSize: 'var(--t-h3)', fontWeight: 800 }}>
-                    Your request has been prepared for WhatsApp.
+                    Pick a time with Wildarion Technologies
+                  </h3>
+                  <p style={{ color: 'var(--txt-2)', lineHeight: 1.6 }}>
+                    Meet directly with our founder &amp; engineering leads in Vellore to scope your
+                    AI platform, web application, or mobile app.
+                  </p>
+                  <div
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+                      gap: '10px',
+                    }}
+                  >
+                    {[
+                      { label: 'Duration', val: '30 Minutes' },
+                      { label: 'Format', val: 'Google Meet / Call' },
+                      { label: 'Availability', val: 'Mon – Sat · IST' },
+                    ].map((b) => (
+                      <div
+                        key={b.label}
+                        style={{
+                          padding: '12px 14px',
+                          borderRadius: '12px',
+                          background: 'var(--ink-2)',
+                          border: '1px solid var(--line)',
+                        }}
+                      >
+                        <span
+                          className="label"
+                          style={{ display: 'block', color: 'var(--txt-3)', marginBottom: '4px' }}
+                        >
+                          {b.label}
+                        </span>
+                        <span style={{ fontWeight: 700, fontSize: '0.9rem' }}>{b.val}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '6px' }}>
+                    <a href={CONTACT_INFO.calendly} target="_blank" rel="noopener noreferrer">
+                      <MagneticButton variant="papaye" verbe="Calendly">
+                        Book on Calendly
+                      </MagneticButton>
+                    </a>
+                    <a href={`mailto:${CONTACT_INFO.email}`}>
+                      <MagneticButton variant="ligne" size="sm" verbe="Email">
+                        Email Instead
+                      </MagneticButton>
+                    </a>
+                  </div>
+                </div>
+              ) : submitted ? (
+                <div style={{ display: 'grid', gap: '16px' }}>
+                  <p className="label" style={{ color: 'var(--vert)' }}>
+                    {contactMode === 'email'
+                      ? `✓ Email Draft Ready (${CONTACT_INFO.email})`
+                      : '✓ Ready in WhatsApp (+91 94459 30434)'}
+                  </p>
+                  <h3 style={{ fontSize: 'var(--t-h3)', fontWeight: 800 }}>
+                    {contactMode === 'email'
+                      ? 'Your email inquiry has been prepared.'
+                      : 'Your request has been prepared for WhatsApp.'}
                   </h3>
                   <p style={{ color: 'var(--txt-2)' }}>
-                    If WhatsApp did not open automatically, click below to send your brief directly
-                    to {CONTACT_INFO.whatsapp}.
+                    {contactMode === 'email'
+                      ? `If your mail app did not open automatically, click below to email ${CONTACT_INFO.email}.`
+                      : `If WhatsApp did not open automatically, click below to send your brief directly to ${CONTACT_INFO.whatsapp}.`}
                   </p>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
                     <a href={lastWaUrl} target="_blank" rel="noopener noreferrer">
-                      <MagneticButton variant="papaye" size="sm" verbe="Open WhatsApp">
-                        Open in WhatsApp
+                      <MagneticButton variant="papaye" size="sm" verbe="Open">
+                        {contactMode === 'email' ? 'Open Mail App' : 'Open in WhatsApp'}
                       </MagneticButton>
                     </a>
                     <MagneticButton
@@ -452,8 +587,14 @@ export const ProcessAndContact: React.FC = () => {
                   )}
 
                   <div style={{ marginTop: '8px' }}>
-                    <MagneticButton type="submit" variant="papaye" verbe="WhatsApp">
-                      Send Request via WhatsApp
+                    <MagneticButton
+                      type="submit"
+                      variant="papaye"
+                      verbe={contactMode === 'email' ? 'Email' : 'WhatsApp'}
+                    >
+                      {contactMode === 'email'
+                        ? 'Send Request via Email'
+                        : 'Send Request via WhatsApp'}
                     </MagneticButton>
                   </div>
                 </form>
